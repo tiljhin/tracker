@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Base de links · BIGO OFERTAS</title>
+<style>
+  :root{--bg:#0f0d0c;--card:#1a1613;--line:#2e2620;--tx:#f3ece4;--mut:#a89a8c;--ac:#ff9a3c;--ac2:#ff5e2b;--ok:#4fd18b;--red:#ff6b5a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1a10 0%,var(--bg) 60%);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto}
+  .logo{font-weight:800;letter-spacing:.08em;font-size:13px;color:var(--ac)}
+  h1{font-size:22px;margin:6px 0 4px}
+  p.s{color:var(--mut);margin:0 0 16px;font-size:14px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  button{cursor:pointer}
+  button.p{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#1a0e06;font-weight:700;border:0}
+  button.sm{padding:5px 9px;font-size:13px}
+  button.d{border-color:#5a2a24;color:var(--red)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto}
+  table{width:100%;border-collapse:collapse;min-width:820px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:0}
+  code{background:#0008;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:14px}
+  .b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
+  .b.t{color:var(--ac);border-color:#6b3d17}.b.on{color:var(--ok);border-color:#1f5b3e}.b.off{color:var(--red);border-color:#5a2a24}
+  .n{font-variant-numeric:tabular-nums}
+  .act{display:flex;gap:6px;flex-wrap:wrap}
+  #msg{color:var(--mut);font-size:13px;margin:10px 0}
+  .tot{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .tot div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .tot b{display:block;font-size:20px;color:var(--ac)}
+  .tot span{font-size:12px;color:var(--mut)}
+  .login{max-width:360px;margin:12vh auto;text-align:center}
+  .login input{width:100%;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="login card" style="padding:26px">
+    <div class="logo">BIGO OFERTAS · BASE</div>
+    <h1>Entrar</h1>
+    <p class="s">Senha de admin do /go/</p>
+    <input type="password" id="pw" placeholder="senha" autocomplete="current-password">
+    <button class="p" id="entrar" style="width:100%">Ver a base</button>
+    <div id="lmsg" style="color:var(--red);font-size:13px;margin-top:10px"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="logo">BIGO OFERTAS · TIL JHIN</div>
+    <h1>Base de links curtos</h1>
+    <p class="s">Todas as ofertas cadastradas no /go/, com cliques de pessoas (bots do WhatsApp/Discord ficam separados).</p>
+    <div class="tot" id="tot"></div>
+    <div class="bar">
+      <select id="fl"><option value="">Todas</option><option value="real">Só reais</option><option value="teste">Só testes</option><option value="off">Desativadas</option></select>
+      <input id="busca" placeholder="Buscar por código ou nome" style="flex:1;min-width:180px">
+      <input id="base" style="width:290px" title="Base do link curto">
+      <button id="rec">↻ Atualizar</button>
+      <button id="sair">Sair</button>
+    </div>
+    <div id="msg"></div>
+    <div class="card"><table>
+      <thead><tr><th>Código</th><th>Oferta</th><th>Loja</th><th>Status</th><th class="n">Cliques</th><th class="n">Bots</th><th>Último clique</th><th>Ações</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+</div>
+<script>
+(function(){
+  var SB='https://fglwlmuyfojabpilhcdc.supabase.co';
+  var KEY='sb_publishable_ZsrsSUmFlaPBKu_OeTGbMQ_zFKihTo4';
+  var PW='bigo_go_senha', BK='bigo_go_base';
+  var $=function(s){return document.querySelector(s)};
+  var DADOS=[], senha='';
+  function rpc(fn,args){
+    return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args)}).then(function(r){return r.json()});
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function base(){var b=($('#base').value||'').trim();return b||'https://tiljhin.github.io/tracker/go/'}
+  function link(slug){var b=base().replace(/\/?$/,'/');return /\/go\/$/.test(b)?b+'?o='+encodeURIComponent(slug):b+encodeURIComponent(slug)}
+  function hora(t){if(!t)return '—';var d=new Date(t);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+  function carregar(){
+    $('#msg').textContent='Carregando…';
+    return rpc('go_admin_listar',{p_senha:senha}).then(function(j){
+      if(!j||!j.ok){ if(j&&j.erro==='senha'){sair(true);return} $('#msg').textContent='Não deu para carregar.';return }
+      DADOS=j.ofertas||[]; $('#msg').textContent=''; desenhar();
+    }).catch(function(){$('#msg').textContent='Sem conexão com a base.'});
+  }
+  function desenhar(){
+    var f=$('#fl').value, q=($('#busca').value||'').toLowerCase();
+    var L=DADOS.filter(function(o){
+      if(f==='real'&&o.teste)return false; if(f==='teste'&&!o.teste)return false; if(f==='off'&&o.ativo)return false;
+      return !q||(o.slug+' '+o.titulo).toLowerCase().indexOf(q)>=0;
+    });
+    var cl=0,bt=0;DADOS.forEach(function(o){cl+=o.cliques;bt+=o.bots});
+    $('#tot').innerHTML='<div><b>'+DADOS.length+'</b><span>ofertas</span></div><div><b>'+DADOS.filter(function(o){return !o.teste}).length+'</b><span>reais</span></div><div><b>'+DADOS.filter(function(o){return o.teste}).length+'</b><span>testes</span></div><div><b>'+cl+'</b><span>cliques de pessoas</span></div><div><b>'+bt+'</b><span>cliques de bots</span></div>';
+    $('#tb').innerHTML=L.map(function(o){
+      return '<tr><td><code>'+esc(o.slug)+'</code></td><td>'+esc(o.titulo)+'</td><td>'+esc(o.loja)+'</td>'+
+        '<td><span class="b '+(o.ativo?'on':'off')+'">'+(o.ativo?'ativa':'desativada')+'</span> '+(o.teste?'<span class="b t">teste</span>':'')+'</td>'+
+        '<td class="n">'+o.cliques+'</td><td class="n">'+o.bots+'</td><td>'+hora(o.ultimo)+'</td>'+
+        '<td><div class="act"><button class="sm" data-a="cp" data-s="'+esc(o.slug)+'">Copiar link</button>'+
+        '<button class="sm" data-a="op" data-s="'+esc(o.slug)+'">Abrir</button>'+
+        '<button class="sm" data-a="at" data-s="'+esc(o.slug)+'">'+(o.ativo?'Desativar':'Ativar')+'</button>'+
+        '<button class="sm" data-a="ts" data-s="'+esc(o.slug)+'">'+(o.teste?'Marcar real':'Marcar teste')+'</button>'+
+        '<button class="sm d" data-a="ap" data-s="'+esc(o.slug)+'">Apagar</button></div></td></tr>';
+    }).join('')||'<tr><td colspan="8" style="color:var(--mut)">Nada por aqui.</td></tr>';
+  }
+  function achar(s){return DADOS.filter(function(o){return o.slug===s})[0]}
+  $('#tb').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    var a=b.dataset.a,s=b.dataset.s,o=achar(s); if(!o)return;
+    if(a==='cp'){ (navigator.clipboard?navigator.clipboard.writeText(link(s)):Promise.reject()).then(function(){$('#msg').textContent='Copiado: '+link(s)},function(){prompt('Copie o link:',link(s))}); }
+    else if(a==='op'){ window.open(link(s),'_blank','noopener'); }
+    else if(a==='at'){ rpc('go_admin_atualizar',{p_senha:senha,p_slug:s,p_ativo:!o.ativo}).then(carregar); }
+    else if(a==='ts'){ rpc('go_admin_atualizar',{p_senha:senha,p_slug:s,p_teste:!o.teste}).then(carregar); }
+    else if(a==='ap'){ if(confirm('Apagar "'+o.titulo+'" ('+s+')? O link deixa de funcionar e não dá para desfazer.')) rpc('go_admin_apagar',{p_senha:senha,p_slug:s}).then(carregar); }
+  });
+  function entrar(){
+    senha=($('#pw').value||'').trim(); if(!senha)return;
+    $('#lmsg').textContent='';
+    rpc('go_admin_listar',{p_senha:senha}).then(function(j){
+      if(!j||!j.ok){$('#lmsg').textContent='Senha errada.';return}
+      try{localStorage.setItem(PW,senha)}catch(e){}
+      $('#login').hidden=true;$('#app').hidden=false;DADOS=j.ofertas||[];desenhar();
+    }).catch(function(){$('#lmsg').textContent='Sem conexão.'});
+  }
+  function sair(forcado){
+    try{localStorage.removeItem(PW)}catch(e){} senha='';
+    $('#app').hidden=true;$('#login').hidden=false;$('#pw').value='';
+    $('#lmsg').textContent=forcado===true?'Sessão expirou ou a senha mudou.':'';
+  }
+  $('#entrar').onclick=entrar; $('#pw').onkeydown=function(e){if(e.key==='Enter')entrar()};
+  $('#rec').onclick=carregar; $('#sair').onclick=function(){sair()};
+  $('#fl').onchange=desenhar; $('#busca').oninput=desenhar;
+  $('#base').value=(function(){try{return localStorage.getItem(BK)||''}catch(e){return ''}})()||'https://tiljhin.github.io/tracker/go/';
+  $('#base').onchange=function(){try{localStorage.setItem(BK,$('#base').value.trim())}catch(e){} desenhar()};
+  try{var p=localStorage.getItem(PW); if(p){$('#pw').value=p;entrar()}}catch(e){}
+})();
+</script>
+</body>
+</html>
