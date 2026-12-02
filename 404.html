@@ -4,8 +4,8 @@
 <script>
 // Fallback do GitHub Pages: /tracker/go/<oferta> cai aqui e é repassado para /tracker/go/
 (function(){
-  // Domínio próprio: go.tiljhin.com.br/<codigo>  ->  /go/?o=<codigo> (mantém ?s=canal)
-  if(location.hostname==='go.tiljhin.com.br'){
+  // Domínio próprio: go.tiljhin.com/<codigo>  ->  /go/?o=<codigo> (mantém ?s=canal)
+  if(location.hostname==='go.tiljhin.com'){
     var c=location.pathname.match(/^\/([a-z0-9-]{3,63})\/?$/i);
     if(c&&c[1].toLowerCase()!=='go'){
       var q=new URLSearchParams(location.search);q.set('o',c[1].toLowerCase());
