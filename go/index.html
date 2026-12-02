@@ -56,6 +56,9 @@
   }).then(function(r){return r.ok?r.json():Promise.reject(r.status)})
     .then(function(dest){
       if(!dest||typeof dest!=='string'||dest.indexOf('https://')!==0){falha();return}
+      /* canal no rótulo da Rakuten (u1): a venda aparece no relatório como zap-<codigo>, disc-<codigo>, x-<codigo>... */
+      var canal=({discord:'disc'})[origem]||origem;
+      if(canal&&/[?&]u1=/.test(dest)) dest=dest.replace(/([?&]u1=)([^&]*)/,function(m,a,v){return a+encodeURIComponent(canal)+'-'+v});
       var b=document.getElementById('b');b.href=dest;
       setTimeout(function(){b.style.display='inline-block'},1800);
       setTimeout(function(){location.replace(dest)},350);
