@@ -386,7 +386,7 @@ nav button .dot { margin-left: 7px; }
 .pnrow.lives button:hover{background:color-mix(in srgb,var(--c) 30%,#0E1226)}
 .pnrow.lives button.on{background:var(--c);color:#0E1226;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
 .pnrow.lives button.on::after{content:'NO AR';display:block;font-size:9px;letter-spacing:1.4px;margin-top:3px;opacity:.85}
-.lv-dbd{--c:#E5484D!important}.lv-over{--c:#F5A524!important}.lv-dead{--c:#2DD4BF!important}.lv-limpar{--c:#9CA3AF!important;border-style:dashed!important}
+.lv-dbd{--c:#E5484D!important}.lv-over{--c:#F5A524!important}.lv-dead{--c:#2DD4BF!important}.lv-gta{--c:#4CAF50!important}.lv-limpar{--c:#9CA3AF!important;border-style:dashed!important}
 @media(max-width:560px){.sc.st:has(.jar-r){grid-column:span 12}}
 @media(max-width:860px){.adm-grid{grid-template-columns:1fr}.pnrow.lives{grid-template-columns:1fr 1fr}}
 
@@ -615,8 +615,8 @@ const ADMIN_SEG     = 2;    // no modo admin, busca mais rápido
 const CAL_SEG       = 60;   // de quanto em quanto tempo o calendário se atualiza
 const OFFLINE_MIN   = 30;   // sem atualização há X min = "live offline"
 
-const NOMES = { dbd: 'DBD', over: 'Overwatch', deadlock: 'Deadlock' };
-const EMB = { dbd: 'emb-dbd.webp', over: 'emb-over.webp', deadlock: 'emb-deadlock.webp' };
+const NOMES = { dbd: 'DBD', over: 'Overwatch', deadlock: 'Deadlock', gta: 'GTA V' };
+const EMB = { dbd: 'emb-dbd.webp', over: 'emb-over.webp', deadlock: 'emb-deadlock.webp', gta: 'emb-gta.webp' };
 const ABAS = {
   geral: { agora: '', vazio: '', outro: '', como: '' },
   dbd:  {  agora: 'KILLER AGORA', vazio: 'Nenhum killer na fila. Seja o primeiro!', outro: 'Overwatch',
@@ -625,6 +625,8 @@ const ABAS = {
           como: 'Mande um Pix pelo LivePix com o <b>nome do herói</b> na mensagem.<br><b>R$ 1</b> escolhe o herói da próxima partida.' },
   deadlock: { agora: 'HERÓI AGORA', vazio: 'Nenhum herói na fila. Seja o primeiro!', outro: 'outro jogo',
           como: 'Mande um Pix pelo LivePix com o <b>nome do herói do Deadlock</b> na mensagem.<br><b>R$ 1</b> escolhe o herói da próxima partida.' },
+  gta: { agora: 'PEDIDO AGORA', vazio: 'Nenhum pedido na fila. Seja o primeiro!', outro: 'outro jogo',
+          como: 'Mande um Pix pelo LivePix com o <b>seu pedido</b> para o GTA na mensagem.<br><b>R$ 1</b> faz o pedido da próxima rodada.' },
   flix: { agora: 'FILME DA SEMANA', vazio: 'Nenhum pedido de filme ainda.',
           como: 'Mande um Pix de <b>R$ 15</b> pelo LivePix com a palavra <b>filme</b> e o nome do filme na mensagem.' },
   roleta: { agora: 'GIRANDO AGORA', vazio: 'Nenhum giro na fila.', outro: '', como: '' },
@@ -770,7 +772,7 @@ function rankDe(linhas, cass) {
   const P = q => { q = (q || '').toString().replace(/^@/, '').trim(); if (!q) return null; const k2 = q.toLowerCase(); return part[k2] || (part[k2] = { n: q, ped: 0, sub: 0, giro: 0, capa: 0, cass: 0 }); };
   linhas.forEach(l => {
     const o = P(l.quem); if (!o) return;
-    if (['dbd', 'over', 'deadlock', 'flix'].includes(l.aba)) { o.ped++; if (['sub', 'resub', 'gift'].includes(l.origem)) o.sub++; }
+    if (['dbd', 'over', 'deadlock', 'gta', 'flix'].includes(l.aba)) { o.ped++; if (['sub', 'resub', 'gift'].includes(l.origem)) o.sub++; }
     else if (l.aba === 'roleta') o.giro++;
     else if (l.aba === 'capa') o.capa++;
   });
@@ -779,7 +781,7 @@ function rankDe(linhas, cass) {
 }
 
 /* ---------- GERAL (painel do público: tudo da comunidade numa tela só) ---------- */
-const JOGOS = ['dbd', 'over', 'deadlock'];
+const JOGOS = ['dbd', 'over', 'deadlock', 'gta'];
 const IC = {
   grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>',
   live: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19a10 10 0 0 1 0-14"/></svg>',
@@ -829,7 +831,7 @@ function renderGeral() {
   const rAt = rDes.find(x => x.inicio && !x.cumprido) || rDes.find(x => !x.inicio);
 
   // ---- histórico do mês (calendário compartilhado) ----
-  const feitos = cal.linhas.filter(l => ['dbd', 'over', 'deadlock', 'flix'].includes(l.aba));
+  const feitos = cal.linhas.filter(l => ['dbd', 'over', 'deadlock', 'gta', 'flix'].includes(l.aba));
   const ativ = cal.linhas.filter(l => l.aba !== 'capa');
   const porDia = {};
   ativ.forEach(l => { const dd = new Date(l.feito_em).getDate(); porDia[dd] = (porDia[dd] || 0) + 1; });
@@ -889,7 +891,7 @@ function renderGeral() {
   const proxC = proxL.length ? `<div class="prox"><div class="sub-l"><span class="tg o">PRÓXIMOS DA FILA · ${fila.length}</span></div>${proxL.map((p, i) => `<div class="prox-i">${retratoImg(k, p.escolha)}<div class="nm"><b>${esc(p.escolha)}</b>${tags(p)}<small>${esc(p.quem)}</small></div><span class="n">${i + 1}</span></div>`).join('')}</div>` : '';
   const cAgora = sc('s5', 'live', 'AGORA NA LIVE', '', agoraC + proxC, noAr ? `<span class="sc-chip ${aberta ? 'ok' : ''}">${aberta ? 'FILA ABERTA' : 'FILA FECHADA'}</span>` : '');
 
-  // ---- FILA: um conjunto por jogo (DBD / OVER / DEADLOCK), escolhido nas pastilhas ----
+  // ---- FILA: um conjunto por jogo (DBD / OVER / DEADLOCK / GTA), escolhido nas pastilhas ----
   const sel = JOGOS.includes(filaSel) ? filaSel : k;
   const dS = dados[sel]?.data || {}, onS = onlineAba(sel);
   const filaS = onS && Array.isArray(dS.fila) ? dS.fila : [];
@@ -933,7 +935,7 @@ function renderGeral() {
   );
 
   // ---- ROLETA ----
-  const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK' })[rd.jogo] || 'DBD';
+  const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', gta: 'GTA V' })[rd.jogo] || 'DBD';
   const cRol = sc('s4', 'roleta', 'ROLETA', '',
     rOn ? `<div class="g-num" data-cid="rol" data-cnt="${rFila.length}">${fmtN(rFila.length)}</div><div class="g-sub">${rFila.length === 1 ? 'giro na fila' : 'giros na fila'} · jogo na roda: ${jogoRol}${rd.dobro ? ' · doação vale em dobro' : ''}</div>`
         + (rDes.length ? `<div class="sub-l"><span class="tg l">DESAFIOS</span></div><ol>${rDes.slice(0, 6).map(x => `<li><span class="n">${x.cumprido ? '✔' : '⏱'}</span><div class="nm">${esc(x.nome)}<small>${x.quem ? '@' + esc(String(x.quem).replace(/^@/, '')) : (x.inicio && !x.cumprido ? 'em andamento' : '')}</small></div></li>`).join('')}</ol>` : '')
@@ -978,7 +980,7 @@ function renderGeral() {
     const n = porDia2[dd] || 0, nv = n ? 1 + Math.min(3, Math.floor(n / max2 * 3.999)) : 0;
     heat += `<${n ? 'button' : 'div'} class="hc${nv ? ' h' + nv : ''}${ehMes && dd === hojeD.getDate() ? ' hoje' : ''}${dd === dia ? ' sel' : ''}"${n ? ` data-dia="${dd}"` : ''} title="${n} em ${pad(dd)}/${pad(vis.m + 1)}">${dd}</${n ? 'button' : 'div'}>`;
   }
-  const NOMEJ = { dbd: 'DBD', over: 'OVER', deadlock: 'DEADLOCK', flix: 'BIGOFLIX', roleta: 'ROLETA' };
+  const NOMEJ = { dbd: 'DBD', over: 'OVER', deadlock: 'DEADLOCK', gta: 'GTA V', flix: 'BIGOFLIX', roleta: 'ROLETA' };
   const doDia = l => new Date(l.feito_em).getDate() === dia;
   const itensDia = dia ? ativ2.filter(doDia) : [];
   const partDia = dia ? partidas(capa2.filter(doDia)) : [];
@@ -998,6 +1000,7 @@ function renderGeral() {
     + ct(EMB.dbd, 'DBD', 'Pix com o <b>nome do killer</b>. <b>R$ 1</b> escolhe, <b>R$ 2</b> com build.')
     + ct(EMB.over, 'OVERWATCH', 'Pix com o <b>nome do herói</b>. <b>R$ 1</b> escolhe.')
     + ct(EMB.deadlock, 'DEADLOCK', 'Pix com o <b>nome do herói</b>. <b>R$ 1</b> escolhe.')
+    + ct(EMB.gta, 'GTA V', 'Pix com o <b>seu pedido</b> na mensagem. <b>R$ 1</b> entra na fila.')
     + ct('ic-flix.webp', 'BIGOFLIX', 'Pix de <b>R$ 15</b> com <b>filme</b> e o nome.')
     + ct('ic-ficha.webp', 'CASSINO', '<b>!cassino</b> no chat e aposte BIGOCOINS. 7 com bigode leva o jarro.')
     + ct('ic-roleta.webp', 'ROLETA', 'Cada <b>R$</b> de doação vira <b>giros</b>.')
@@ -1152,7 +1155,7 @@ function adminGeral() {
   const lv = (txt, cmd, cls, k) => `<button class="${cls}${ativoK === k ? ' on' : ''}" data-cmd="${cmd}">${txt}</button>`;
   $('gAdmMain').innerHTML = `<section class="sc pnl adm-box">
     <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">COMANDO ADMIN</span><span class="g-msg" id="pnMsg"></span></div>
-    <div class="pnrow lives">${lv('LIVE: DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('LIVE: OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('LIVE: DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}<button class="lv-limpar" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
+    <div class="pnrow lives">${lv('LIVE: DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('LIVE: OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('LIVE: DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}${lv('LIVE: GTA V', '!ctagta', 'lv-gta', 'gta')}<button class="lv-limpar" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
     <div class="lbl">FILA DA LIVE${ativoK ? ' · ' + NOMES[ativoK].toUpperCase() : ''}</div>
     <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}</div>
     <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>
@@ -1181,6 +1184,7 @@ function demoDados() {
       feitos: [it(7, 'Hillbilly', 'geovannarml'), it(8, 'Clown', 'itz_liitzy', 'doacao', true)], recusados: [it(9, 'Skull Merchant', 'itz_liitzy')] } },
     { id: 'over', updated_at: t(1), data: { ativo: false, aberta: true, fila: [it(10, 'Mercy', 'guia___'), it(11, 'Reaper', 'reyezgg')], feitos: [], recusados: [] } },
     { id: 'deadlock', updated_at: t(1), data: { ativo: false, aberta: true, fila: [it(12, 'Haze', 'letletica')], feitos: [], recusados: [] } },
+    { id: 'gta', updated_at: t(1), data: { ativo: false, aberta: true, fila: [it(16, 'Só de moto', 'reyezgg')], feitos: [], recusados: [] } },
     { id: 'flix', updated_at: t(1), data: { filme: { titulo: 'Robôs', onde: 'Disney+' }, fila: [it(13, 'Toy Story', 'guia___'), it(14, 'Coraline', 'reyezgg'), it(15, 'Shrek', 'chzem')] } },
     { id: 'roleta', updated_at: t(0), data: { jogo: 'dbd', girando: false, dobro: true, fila: [{ quem: 'guia___' }, { quem: 'chzem' }, { quem: 'letletica' }],
       desafios: [{ nome: 'Jogar de olhos fechados', quem: '@tiago', total: 300, inicio: t(1), cumprido: false }, { nome: 'Sem usar habilidade', quem: '@bia', total: 300, inicio: t(30), cumprido: true }] } },
@@ -1193,12 +1197,12 @@ function demoLinhas(y, m) {
   const hoje = new Date(), cur = y === undefined || (y === hoje.getFullYear() && m === hoje.getMonth());
   y = y === undefined ? hoje.getFullYear() : y; m = m === undefined ? hoje.getMonth() : m;
   const now = cur ? hoje : new Date(y, m + 1, 0, 23, 59), out = [], nomes = ['gustagomm', 'gustagomm', 'gustagomm', 'chzem', 'chzem', 'chzem', 'guia___', 'guia___', 'guia___', 'reyezgg', 'reyezgg', 'letletica', 'letletica', 'guidoceu', 'geovannarml', 'itz_liitzy'];
-  const esc3 = { dbd: ['Trapper', 'Nurse', 'Spirit', 'Wraith'], over: ['Mercy', 'Reaper', 'Tracer'], deadlock: ['Haze', 'Abrams'], flix: ['Robôs', 'Coraline'] };
+  const esc3 = { dbd: ['Trapper', 'Nurse', 'Spirit', 'Wraith'], over: ['Mercy', 'Reaper', 'Tracer'], deadlock: ['Haze', 'Abrams'], gta: ['Só de moto', 'Sem mira'], flix: ['Robôs', 'Coraline'] };
   let sd = 7 + m * 13; const rnd = n => { sd = (sd * 9301 + 49297) % 233280; return Math.floor(sd / 233280 * n); };
   for (let i = 0; i < 46; i++) {
     const d = new Date(y, m, 1 + rnd(now.getDate()), 14 + rnd(8), rnd(60));
     if (d > now) continue;
-    const a = ['dbd', 'dbd', 'dbd', 'over', 'deadlock', 'flix'][rnd(6)];
+    const a = ['dbd', 'dbd', 'dbd', 'over', 'deadlock', 'gta', 'flix'][rnd(7)];
     out.push({ aba: a, quem: nomes[rnd(nomes.length)], escolha: esc3[a][rnd(esc3[a].length)], build: rnd(4) === 0, origem: ['doacao', 'doacao', 'sub', 'pontos'][rnd(4)], feito_em: d.toISOString() });
   }
   for (let i = 0; i < 6; i++) { const d = new Date(y, m, 1 + rnd(now.getDate()), 20, rnd(60)); if (d <= now) out.push({ aba: 'roleta', quem: nomes[rnd(nomes.length)], escolha: 'Giro', build: false, origem: '', feito_em: d.toISOString() }); }
@@ -1231,7 +1235,7 @@ async function buscar() {
     dados = Object.fromEntries((await r.json()).map(l => [l.id, l]));
     if (!aba) aba = 'geral';
     // o HUD já aplicou o clique (a aba foi atualizada depois dele): libera o botão
-    const upd = Math.max(0, ...['dbd', 'over', 'deadlock', 'flix'].map(k => new Date(dados[k]?.updated_at || 0).getTime()));
+    const upd = Math.max(0, ...['dbd', 'over', 'deadlock', 'gta', 'flix'].map(k => new Date(dados[k]?.updated_at || 0).getTime()));
     Object.keys(pend).forEach(id => { if (upd > pend[id] || Date.now() - pend[id] > 15000) delete pend[id]; });
     render();
   } catch (e) {
