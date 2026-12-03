@@ -150,7 +150,7 @@ footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 24p
 .capaSeq img { display: block; width: 62px; height: 93px; object-fit: contain; background: #0B0604; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 3px; }
 .capaSeq span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* histórico do jogo da capa */
-.capaHist { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.capaHist { display: flex; flex-wrap: wrap; gap: 12px 10px; padding-bottom: 4px; }
 .capaHist .tile { flex: 0 0 96px; width: 96px; min-width: 0; overflow: hidden; text-align: center; }
 .capaHist .tile img { display: block; width: 96px; height: 144px; object-fit: contain; background: #0B0604; border: 1px solid var(--line); border-radius: 8px; }
 .capaHist .tile.ok img { border-color: var(--cor); }
@@ -233,7 +233,7 @@ footer { position: relative; z-index: 1; }
 .tema-btns button.on { background: var(--cor); border-color: var(--cor); color: #0B0604; }
 
 /* ---------- ABA GERAL (24/11/2026): painel de sistema para o público ---------- */
-.wrap.wide { max-width: 1120px; }
+.wrap.wide { max-width: 1280px; }
 #geral { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
 #geral[hidden] { display: none; }
 .sc {
@@ -366,7 +366,7 @@ nav button .dot { margin-left: 7px; }
 .gchip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cor);box-shadow:0 0 8px var(--cor)}
 .rolagem{max-height:420px;overflow:auto;padding-right:4px}
 .sub-l{margin:14px 0 4px}
-.ativ-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.ativ-in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:22px}
 @media(max-width:760px){.ativ-in{grid-template-columns:1fr}}
 .hc[data-dia]{cursor:pointer;border:0;font:inherit}
 .hc.sel{outline:2px solid var(--cl);outline-offset:1px}
