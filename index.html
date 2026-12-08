@@ -387,7 +387,7 @@ nav button .dot { margin-left: 7px; }
 .pnrow.lives button:hover{background:color-mix(in srgb,var(--c) 30%,#0E1226)}
 .pnrow.lives button.on{background:var(--c);color:#0E1226;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
 .pnrow.lives button.on::after{content:'NO AR';display:block;font-size:9px;letter-spacing:1.4px;margin-top:3px;opacity:.85}
-.lv-dbd{--c:#E5484D!important}.lv-over{--c:#F5A524!important}.lv-dead{--c:#2DD4BF!important}.lv-gta{--c:#4CAF50!important}.lv-limpar{--c:#9CA3AF!important;border-style:dashed!important}
+.lv-dbd{--c:#E5484D!important}.lv-over{--c:#F5A524!important}.lv-dead{--c:#2DD4BF!important}.lv-gta{--c:#4CAF50!important}.lv-livre{--c:#D6C7A1!important}.lv-limpar{--c:#9CA3AF!important;border-style:dashed!important}
 @media(max-width:560px){.sc.st:has(.jar-r){grid-column:span 12}}
 @media(max-width:860px){.adm-grid{grid-template-columns:1fr}.pnrow.lives{grid-template-columns:1fr 1fr}}
 
@@ -802,6 +802,8 @@ Object.assign(IC, { live: ICX('live'), info: ICX('como'), film: ICX('flix'), coi
 
 const onlineAba = k => { const l = dados[k]; return !!(l && temDado(l.data) && l.updated_at && (Date.now() - new Date(l.updated_at)) / 60000 <= OFFLINE_MIN); };
 let geralHtml = '';
+// JOGO LIVRE: o HUD manda o nome do jogo (campo "livre") junto nas 4 abas de jogo; sem fila, sem pedidos
+const livreAtual = () => { const j = JOGOS.find(x => dados[x]?.data?.livre && onlineAba(x)); return j ? String(dados[j].data.livre) : ''; };
 
 function renderGeral() {
   const el = $('geral');
@@ -818,6 +820,7 @@ function renderGeral() {
   const k = ativoK || JOGOS.slice().sort((a, b) => new Date(dados[b]?.updated_at || 0) - new Date(dados[a]?.updated_at || 0))[0];
   const L = dados[k] || {}, d = L.data || {};
   const noAr = !!ativoK && onlineAba(k);
+  const livre = noAr ? '' : livreAtual();   // jogo livre no ar (nenhuma fila ativa)
   const aberta = d.aberta !== false;
   const fila = noAr && Array.isArray(d.fila) ? d.fila : [];
 
@@ -848,6 +851,7 @@ function renderGeral() {
 
   // ---- HERO ----
   const sub = !carregou ? 'Carregando o painel…'
+    : livre ? `A live está no ar com <b>${esc(livre)}</b> · jogo livre, sem fila hoje. Aproveita a roleta e o cassino!`
     : noAr ? `A live está no ar com <b>${NOMES[k]}</b> · fila ${aberta ? 'aberta' : 'fechada'} · <b>${fila.length}</b> ${fila.length === 1 ? 'pedido' : 'pedidos'} na fila.`
     : `A live está offline${L.updated_at ? ' · última atividade ' + haQuanto(L.updated_at) : ''}. Quando ela abrir, tudo aqui se atualiza sozinho.`;
   const hero = `<section class="sc hero">
@@ -861,7 +865,7 @@ function renderGeral() {
         </div>
       </div>
       <div class="hero-side">
-        <span class="sc-chip${noAr ? ' ok' : ''}"><span class="ldot"></span>${noAr ? 'AO VIVO' : 'OFFLINE'}</span>
+        <span class="sc-chip${noAr || livre ? ' ok' : ''}"><span class="ldot"></span>${noAr || livre ? 'AO VIVO' : 'OFFLINE'}</span>
         ${noAr ? `<img class="${k}" src="logo-${k}.webp" alt="${NOMES[k]}">` : ''}
       </div>
     </section>`;
@@ -875,7 +879,7 @@ function renderGeral() {
     ? `<section class="sc st s3"><div class="st-ic"><span class="lbl" style="margin:0">JARRO DO CASSINO</span><span class="sc-i">${IC.jarro}</span></div><div class="jar-r">${pote(jvPct, jcheio)}<div><div class="g-num" data-cid="jarro" data-cnt="${jv}">${fmtN(jv)}</div><div class="g-sub">${moeda}</div><div class="g-sub">${Math.min(100, Math.round(jvPct / jcheio * 100))}% do pote</div></div></div></section>`
     : stat('jarro', 'JARRO DO CASSINO', '—', 'cassino sem dados');
   const stats = stat('check', 'FEITOS NO MÊS', feitos.length, 'pedidos atendidos em ' + MESES[cal.m], 'feitos')
-    + stat('list', 'NA FILA AGORA', noAr ? fila.length : '—', noAr ? 'pedidos de ' + NOMES[k] : 'sem live no momento', 'fila')
+    + stat('list', 'NA FILA AGORA', noAr ? fila.length : '—', noAr ? 'pedidos de ' + NOMES[k] : livre ? 'jogo livre: sem fila' : 'sem live no momento', 'fila')
     + jarT
     + stat('giros', 'GIROS NA ROLETA', rOn ? rFila.length : '—', rOn ? (rd.girando ? 'girando agora' : 'aguardando giro') : 'roleta offline', 'giros');
 
@@ -936,7 +940,7 @@ function renderGeral() {
   );
 
   // ---- ROLETA ----
-  const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', gta: 'GTA V' })[rd.jogo] || 'DBD';
+  const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', gta: 'GTA V', livre: 'JOGO LIVRE' })[rd.jogo] || 'DBD';
   const cRol = sc('s4', 'roleta', 'ROLETA', '',
     rOn ? `<div class="g-num" data-cid="rol" data-cnt="${rFila.length}">${fmtN(rFila.length)}</div><div class="g-sub">${rFila.length === 1 ? 'giro na fila' : 'giros na fila'} · jogo na roda: ${jogoRol}${rd.dobro ? ' · doação vale em dobro' : ''}</div>`
         + (rDes.length ? `<div class="sub-l"><span class="tg l">DESAFIOS</span></div><ol>${rDes.slice(0, 6).map(x => `<li><span class="n">${x.cumprido ? '✔' : '⏱'}</span><div class="nm">${esc(x.nome)}<small>${x.quem ? '@' + esc(String(x.quem).replace(/^@/, '')) : (x.inicio && !x.cumprido ? 'em andamento' : '')}</small></div></li>`).join('')}</ol>` : '')
@@ -1007,7 +1011,9 @@ function renderGeral() {
     + ct('ic-roleta.webp', 'ROLETA', 'Cada <b>R$</b> de doação vira <b>giros</b>.')
     + ct('ic-capa.webp', 'JOGO DA CAPA', 'Digite o <b>nome do jogo</b> no chat, sem comando.')
     + `</div></section>`;
-  const html = hero + cTop + stats + cAgora + cFila + cFlix + cCass + cRol + cCapa + cAtiv + cComo;   // ordem: destaque do mês → números → ao vivo → extras → histórico → como participar
+  // jogo livre: os dois cartões de fila viram um só, sem pedido nenhum
+  const cLivre = sc('s12', 'live', 'JOGO LIVRE', '', `<div class="agora"><div><div class="tg-w"><span class="tg l">NO AR AGORA</span></div><div class="big">${esc(livre)}</div><div class="who">Sem fila hoje: ninguém precisa pedir nada. Gira a roleta, joga o cassino e fica pelo chat!</div></div></div>`, '<span class="sc-chip ok">SEM FILA</span>');
+  const html = hero + cTop + stats + (livre ? cLivre : cAgora + cFila) + cFlix + cCass + cRol + cCapa + cAtiv + cComo;   // ordem: destaque do mês → números → ao vivo → extras → histórico → como participar
   if (html !== geralHtml) { geralHtml = html; el.innerHTML = html; contadores(el); }
 }
 
@@ -1149,7 +1155,8 @@ function adminGeral() {
   if (!on) { $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = `<section class="sc pnl adm-box"><div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">CASSINO</span><span class="g-msg" id="casMsg"></span></div><div class="lbl">DAR BIGOCOINS</div><div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"><button type="button" id="dmConf">VER SALDO</button><button type="button" class="pri gb" id="dmDar">DAR</button></div><div class="lbl">MOEDAS EXTRAS NO JARRO</div><div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div></section>`;
   const ativoK = JOGOS.find(k => dados[k]?.data?.ativo === true);
   const aberta = (dados[ativoK || 'dbd']?.data || {}).aberta !== false;
-  const key = (ativoK || '-') + aberta;
+  const livreOn = !ativoK && !!livreAtual();
+  const key = (ativoK || '-') + aberta + livreOn;
   if (key === gAdmKey) return;   // não refaz a cada 2 s, senão apaga o que você está digitando
   gAdmKey = key;
   const b = (txt, cmd, pri) => `<button data-cmd="${esc(cmd)}"${pri ? ' class="pri"' : ''}>${txt}</button>`;
@@ -1157,6 +1164,7 @@ function adminGeral() {
   $('gAdmMain').innerHTML = `<section class="sc pnl adm-box">
     <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">COMANDO ADMIN</span><span class="g-msg" id="pnMsg"></span></div>
     <div class="pnrow lives">${lv('LIVE: DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('LIVE: OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('LIVE: DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}${lv('LIVE: GTA V', '!ctagta', 'lv-gta', 'gta')}<button class="lv-limpar" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
+    <div class="pnrow lives"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">LIVE: JOGO LIVRE (SEM FILA)</button></div>
     <div class="lbl">FILA DA LIVE${ativoK ? ' · ' + NOMES[ativoK].toUpperCase() : ''}</div>
     <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}</div>
     <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>
@@ -1294,6 +1302,8 @@ document.addEventListener('click', async e => {
     const u = v('gUser').replace(/^@/, '').replace(/\s+/g, '');
     if (!u) return msgPainel('⚠ falta o @usuário');
     cmd = ('!addfila @' + u + ' ' + v('gPick') + ($('gBuild').checked ? ' build' : '')).replace(/\s+/g, ' ').trim();
+  } else if (b.id === 'gLivre') {
+    cmd = ('!ctalivre ' + v('gLivreNome')).trim();
   } else if (b.id === 'gfAdd') {
     const u = v('gfUser').replace(/^@/, '').replace(/\s+/g, '');
     if (!u) return msgPainel('⚠ falta o @usuário');
