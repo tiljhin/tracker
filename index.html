@@ -521,6 +521,7 @@ ol li.sepl{padding:14px 0 6px}
 @media (max-width:560px){.gchips{gap:6px}.gchip{padding:7px 9px;font-size:10px;letter-spacing:.6px;gap:5px}.gchip img{width:16px;height:16px}}
 </style>
 <link rel="icon" href="icone.png">
+<link rel="stylesheet" href="oscar.css">
 </head>
 <body>
 <div class="wrap wide">
@@ -535,6 +536,8 @@ ol li.sepl{padding:14px 0 6px}
   </header>
 
   <div class="status" id="statusRow"><span id="pill" class="pill" hidden>sem conexão</span></div>
+
+  <nav class="abas" aria-label="Seções"><button type="button" class="on" data-ir="geral">GERAL</button><button type="button" data-ir="oscar">🏆 RUMO AO OSCAR</button></nav>
 
   <!-- ADMIN: só aparece com ?admin + senha. Cor própria (índigo) pra você saber que é daqui que manda -->
   <div id="gAdm" hidden>
@@ -576,6 +579,7 @@ ol li.sepl{padding:14px 0 6px}
   </div>
 
   <div id="geral"></div>
+  <div id="oscar" hidden></div>
 
   <footer>@tiljhin em todas as redes</footer>
 </div>
@@ -930,6 +934,7 @@ function renderGeral() {
   const cFlix = sc('s7', 'film', 'BIGOFLIX', '',
     filmeH
     + (filmes.length ? `<div class="sub-l"><span class="tg o">NA FILA · ${filmes.length}</span></div><div class="rolagem"><ol>${filmes.map((p, i) => `<li><span class="n">${i + 1}</span><div class="nm">${esc(p.escolha)}<small>${esc(p.quem)}</small></div>${admOn ? botoes(p) + posBtns(i, true) : ''}</li>`).join('')}</ol></div>` : '')
+    + '<a class="os-ir" href="#oscar">🏆 VER O RUMO AO OSCAR</a>'
   );
 
   // ---- CASSINO ----
@@ -1718,5 +1723,6 @@ ciclo();
   setInterval(aplicar, 300000);                                // aba aberta na virada do dia troca sozinha
 })();
 </script>
+<script src="oscar.js"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 # Tracker · TIL JHIN
 
-Página pública da comunidade (GitHub Pages: `tiljhin.github.io/tracker`). Mostra a fila da live, BigoFlix, cassino, roleta, jogo da capa e rankings; lê o Supabase. A documentação completa fica na pasta local "TRACKER · Página pública".
+Página pública da comunidade (GitHub Pages: `tiljhin.github.io/tracker`). Mostra a fila da live, BigoFlix, cassino, roleta, jogo da capa e rankings; lê o Supabase.
+
+Aba **RUMO AO OSCAR** (`#oscar`): `oscar.js` + `oscar.css`. Filmes e datas são editados no painel privado; a página só lê a função pública de `oscar.sql`. A documentação completa fica na pasta local "TRACKER · Página pública".
 
 ## Área admin (`?admin` + senha)
 Caixa **CASSINO**, abaixo do BIGOFLIX (25/11/2026):

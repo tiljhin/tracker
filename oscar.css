@@ -1,0 +1,60 @@
+/* aba RUMO AO OSCAR: usa as mesmas cores do Tracker (acompanha os temas sazonais) */
+.abas{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.abas button{flex:1 1 0;max-width:240px;font:800 12px/1.2 Montserrat,sans-serif;letter-spacing:1.4px;padding:13px 10px;white-space:normal}
+
+.os-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:24px;border-radius:18px;border:1px solid var(--cor);margin-bottom:14px;
+  background:radial-gradient(130% 140% at 0 0,color-mix(in srgb,var(--cor) 34%,transparent),transparent 62%),repeating-linear-gradient(115deg,transparent 0 22px,rgba(251,212,145,.025) 22px 44px),var(--card);
+  box-shadow:inset 0 0 0 4px rgba(0,0,0,.35),inset 0 0 0 5px color-mix(in srgb,var(--ouro) 35%,transparent)}
+.os-hero>img{width:170px;height:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.os-k{font:800 11px/1.4 Montserrat,sans-serif;letter-spacing:2px;color:var(--ouro)}
+.os-h{font:700 34px/1.08 'Cinzel',serif;color:var(--cl);margin:6px 0 14px}
+.os-cd{display:flex;gap:8px}
+.os-cd div{min-width:68px;padding:10px 6px 8px;text-align:center;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#000a 0 50%,#0006 50% 100%)}
+.os-cd b{display:block;font:700 30px/1 'Cinzel',serif;color:var(--cl);font-variant-numeric:tabular-nums}
+.os-cd small{font:800 9px/1 Montserrat,sans-serif;letter-spacing:1.6px;color:var(--mut)}
+.os-q{margin-top:12px;font-size:13px;color:var(--mut)}
+.os-agora{font:700 22px 'Cinzel',serif;color:var(--cl)}
+
+.os-marcos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.os-m{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.os-m b{display:block;font:700 20px 'Cinzel',serif;color:var(--cl);margin-bottom:3px}
+.os-m span{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.os-m.foi{opacity:.5}.os-m.vez{border-color:var(--cor);box-shadow:0 0 18px color-mix(in srgb,var(--cor) 30%,transparent)}
+
+/* próxima sessão: cartaz grande */
+.os-prox .tg{white-space:normal;line-height:1.3}
+.os-prox{display:flex;gap:20px;align-items:flex-start}
+.os-prox .poster{width:168px}
+
+/* grade em formato de ingresso */
+.os-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:14px}
+.os-t{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.os-t.prox{margin:0;padding:0;border:1px solid var(--cor);box-shadow:0 0 22px color-mix(in srgb,var(--cor) 32%,transparent)}
+.os-c{position:relative;aspect-ratio:2/3;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(251,212,145,.04) 14px 28px),linear-gradient(160deg,#3A1A10,#160C08)}
+.os-c img,.os-prox .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.os-c>span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font:700 56px 'Cinzel',serif;color:color-mix(in srgb,var(--ouro) 55%,transparent)}
+.os-c>em{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;font:800 10px/1.3 Montserrat,sans-serif;font-style:normal;letter-spacing:1.2px;text-align:center;padding:7px;border-radius:8px;background:rgba(11,6,4,.86);border:1px solid var(--ouro);color:var(--cl)}
+.os-c>em i{font-style:normal;color:var(--ouro);font-size:14px;letter-spacing:2px;display:block}
+.os-d{display:flex;justify-content:space-between;gap:6px;padding:9px 12px;font:800 11px/1 Montserrat,sans-serif;letter-spacing:1.2px;color:var(--cl);border-bottom:2px dashed var(--line);background:color-mix(in srgb,var(--cor) 16%,transparent)}
+.os-b{padding:11px 12px 13px}
+.os-b>b{display:block;font:700 16px/1.2 'Cinzel',serif;color:var(--cl);margin-bottom:5px}
+.os-b small{display:block;font-size:12px;line-height:1.4;color:var(--mut);margin-bottom:8px}
+.os-b .svc{margin:0;font-size:9.5px;padding:5px 9px}
+.os-tit{margin:22px 0 10px;font:700 14px 'Cinzel',serif;letter-spacing:2px;color:var(--ouro);display:flex;align-items:center;gap:12px}
+.os-tit::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.os-bolao{border-style:dashed;text-align:center}
+.os-bolao p{font-size:14px;line-height:1.55;color:var(--mut);max-width:520px;margin:6px auto 0}
+.os-cred{font-size:11px;line-height:1.5;color:var(--mut);text-align:center;opacity:.8}
+.os-ir{display:block;width:100%;margin-top:14px;padding:11px;border-radius:10px;border:1px solid var(--cor);background:color-mix(in srgb,var(--cor) 18%,transparent);color:var(--cl);font:800 11px Montserrat,sans-serif;letter-spacing:1.5px;text-align:center;text-decoration:none}
+
+@media(max-width:640px){
+  .os-hero{grid-template-columns:1fr;text-align:center;padding:20px 14px;gap:12px}
+  .os-hero>img{width:128px;margin:0 auto}
+  .os-h{font-size:27px}
+  .os-cd{justify-content:center;gap:6px}.os-cd div{min-width:0;flex:1}.os-cd b{font-size:25px}
+  .os-marcos{grid-template-columns:1fr;gap:8px}
+  .os-m{display:flex;align-items:center;gap:14px}.os-m b{margin:0;min-width:64px}
+  .os-prox{gap:14px}.os-prox .poster{width:108px}.os-prox .filme-t{font-size:20px}
+  .os-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .os-b>b{font-size:14px}
+}
