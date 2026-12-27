@@ -534,7 +534,7 @@ ol li.sepl{padding:14px 0 6px}
     <!-- modo admin: selo (só aparece com ?admin no link) -->
     <button id="admBadge" class="adm-badge" hidden></button>
   </header>
-  <nav class="menu" id="menu" aria-label="Menu desta página"><button type="button" data-go="fila"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Fila</span></button><button type="button" data-go="jogos"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/></svg><span>Brincadeiras</span></button><button type="button" data-go="top"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 18l-1-10 5 4 4-7 4 7 5-4-1 10"/></svg><span>Bigodinhos</span></button><button type="button" data-go="flix"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4M8 8L6 5M13 7l-2-3"/></svg><span>BigoFlix</span></button><button type="button" data-go="ativ"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Histórico</span></button><i class="sep"></i><div class="abas"><button type="button" class="on" data-ir="geral">← Voltar ao início</button><button type="button" data-ir="oscar"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4l1 4H9z"/></svg><span>Rumo ao Oscar</span></button></div><a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir pelo LivePix</a></nav>
+  <nav class="menu" id="menu" aria-label="Menu desta página"><button type="button" data-go="fila"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Fila</span></button><button type="button" data-go="top"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 18l-1-10 5 4 4-7 4 7 5-4-1 10"/></svg><span>Bigodinhos</span></button><button type="button" data-go="flix"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4M8 8L6 5M13 7l-2-3"/></svg><span>BigoFlix</span></button><button type="button" data-go="jogos"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/></svg><span>Brincadeiras</span></button><button type="button" data-go="ativ"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Histórico</span></button><i class="sep"></i><div class="abas"><button type="button" class="on" data-ir="geral">← Voltar ao início</button><button type="button" data-ir="oscar"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4l1 4H9z"/></svg><span>Rumo ao Oscar</span></button></div><a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir pelo LivePix</a></nav>
 
   <div class="status" id="statusRow"><span id="pill" class="pill" hidden>sem conexão</span></div>
 
@@ -1032,13 +1032,13 @@ function renderGeral() {
   const faixa = (id, tit, leg, corpo) => `<div class="faixa f-${id}" id="sec-${id}">${tit ? `<h2 class="ft">${tit}</h2><p class="fs">${leg}</p>` : ''}${corpo}</div>`;
   const html = hero
     + faixa('fila', livre ? 'No ar agora' : 'A fila', livre ? 'Jogo livre' : 'Quem vem depois, na ordem', livre ? cLivre : cFila)
-    + faixa('jogos', 'Brinque com a live', 'Escolhe uma, segue os passos e acompanha o placar', cComo)
     + '<div class="duo">'
     + faixa('top', verAno ? 'Bigodinhos do ano' : 'Bigodinhos do mês', 'Quem mais movimentou a forja', cTop)
     + faixa('flix', 'BigoFlix', 'A sessão de filme da live, escolhida por vocês', `<div class="flix"><img class="flix-art" src="bigoflix.webp" alt="BigoFlix">${cFlix}</div>`)
     + '</div>'
+    + faixa('jogos', 'Brinque com a live', 'Escolhe uma, segue os passos e acompanha o placar', cComo)
     + faixa('ativ', 'O que já rolou', `${fmtN(feitos.length)} pedidos atendidos em ${MESES[cal.m]}`, cAtiv)
-    ;   // ordem: ao vivo → fila → brincadeiras (com passo a passo) → ranking + BigoFlix lado a lado → histórico
+    ;   // ordem: ao vivo → fila → ranking + BigoFlix lado a lado → brincadeiras → histórico
   sisResumo = { capaTop, ctop, hall, feitos: feitos.length, partidas: partidas(capaL).length };
   if (html !== geralHtml) { geralHtml = html; el.innerHTML = html; contadores(el); }
 }
@@ -1056,8 +1056,8 @@ const GUIAS = [
   { id: 'capa', nome: 'Jogo da Capa', img: 'ic-capa.webp', preco: 'de graça', pix: false, oque: 'Adivinha o jogo pela capa escondida.', passos: [['Espera a partida', 'Quando eu abro, a capa aparece borrada na tela.'], ['Digita o nome', 'Direto no chat, <b>sem comando</b>.'], ['Sobe no ranking', 'Cada acerto soma pontos no mês.']], exRot: 'NO CHAT DA LIVE', ex: 'Hollow Knight', dica: 'Também tem rodadas com personagens de DBD e Overwatch.' }
 ];
 addEventListener('scroll', () => {
-  let on = '';
-  document.querySelectorAll('#menu [data-go]').forEach(b => { const el = $('sec-' + b.dataset.go); if (el && el.getBoundingClientRect().top < 160) on = b.dataset.go; });
+  let on = '', ult = null;   // lado a lado (Bigodinhos + BigoFlix) marca o primeiro dos dois
+  document.querySelectorAll('#menu [data-go]').forEach(b => { const el = $('sec-' + b.dataset.go), t = el && el.getBoundingClientRect().top; if (el && t < 160 && t !== ult) { on = b.dataset.go; ult = t; } });
   document.querySelectorAll('#menu [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === on));
 }, { passive: true });
 let maisDia = 0;   // dia do histórico aberto por inteiro
