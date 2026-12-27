@@ -240,3 +240,4 @@ body.sis .menu{display:none!important}
 /* brilho atrás da arte: vai de ponta a ponta da tela e some suave, sem borda reta */
 .hero2::before{inset:-60px calc(50% - 50vw) 0;background:radial-gradient(440px 250px at calc(50% + 340px) 55%,#6a1c05aa,#6a1c0555 45%,transparent 100%)}
 @media(max-width:860px){.hero2::before{background:radial-gradient(70% 220px at 50% 72%,#6a1c05aa,transparent 100%)}}
+@media(min-width:861px) and (max-width:1100px){.h-art{width:360px}.hero2 .rede{padding:10px 13px}.hero2::before{background:radial-gradient(360px 250px at calc(50% + 240px) 55%,#6a1c05aa,#6a1c0555 45%,transparent 100%)}}
