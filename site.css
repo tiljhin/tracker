@@ -125,7 +125,7 @@ footer{margin-top:18px}
 .f-flix{margin-top:0;padding:52px 0;border-radius:0;background:none;align-items:center;max-width:1100px;margin-inline:auto}
 .jogos{gap:22px;align-items:stretch}
 .jogos .sc{background:linear-gradient(#1c0c07,#110705);border:1px solid #3d1f11;border-radius:24px;padding:24px 22px}
-.jogos .capaHist{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;justify-items:center}
+.jogos .capaHist{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:6px;justify-items:center}
 .jogos .capaHist .tile,.jogos .capaHist .tile img{width:100%;max-width:84px;flex-basis:auto}.jogos .capaHist .tile img{height:auto;aspect-ratio:2/3;object-fit:cover}
 .f-ativ .ativ-in{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;max-width:1200px;margin:0 auto}
 .f-ativ .ativ-in>div:first-child{position:sticky;top:20px;align-self:start}
