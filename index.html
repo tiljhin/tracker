@@ -956,14 +956,14 @@ function renderGeral() {
   const jarro = cd.jarro !== undefined
     ? `<div class="jarrao">${pote(jvPct, jcheio)}<div class="g-num" data-cid="jarro" data-cnt="${jv}">${fmtN(jv)}</div><div class="g-sub">${moeda} no jarro · ${Math.min(100, Math.round(jvPct / jcheio * 100))}% do pote</div></div>`
     : `<div class="jarrao"><img class="arte" src="ic-jarro.webp" alt=""><div class="g-sub">cassino sem dados</div></div>`;
-  const cCass = sc('s4', 'coin', 'CASSINO', '',
+  const cCass = sc('s4 c-cassino', 'coin', 'CASSINO', '',
     jarro + (ctop.length ? `<div class="tg-w"><span class="tg l">LÍDERES${cd.mesNome ? ' · ' + esc(cd.mesNome).toUpperCase() : ' DO MÊS'}</span></div>` + rank(ctop.slice(0, 5), p => `<div class="nm">${esc(p.nome)}<small>${plural(p.giros, 'giro', 'giros')} · ${plural(p.vitorias, 'vitória', 'vitórias')}</small></div><b class="val">+${fmtN(p.liquido)}</b>`) : vazio(ABAS.cassino.vazio))
     + (hall.length ? `<div class="sub-l"><span class="tg o">HALL DOS JACKPOTS</span></div><ol>${hall.slice(0, 3).map(x => `<li><span class="n ouro">7</span><div class="nm">${esc(x.n)}<small>${haQuanto(x.em)}</small></div><b class="val">+${fmtN(x.v)}</b></li>`).join('')}</ol>` : '')
   );
 
   // ---- ROLETA ----
   const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', gta: 'GTA V', livre: 'JOGO LIVRE' })[rd.jogo] || 'DBD';
-  const cRol = sc('s4', 'roleta', 'ROLETA', '',
+  const cRol = sc('s4 c-roleta', 'roleta', 'ROLETA', '',
     `<img class="arte" src="ic-roleta.webp" alt="">` + (rOn ? `<div class="g-num" data-cid="rol" data-cnt="${rFila.length}">${fmtN(rFila.length)}</div><div class="g-sub">${rFila.length === 1 ? 'giro na fila' : 'giros na fila'} · jogo na roda: ${jogoRol}${rd.dobro ? ' · doação vale em dobro' : ''}</div>`
         + (rDes.length ? `<div class="sub-l"><span class="tg l">DESAFIOS</span></div><ol>${rDes.slice(0, 6).map(x => `<li><span class="n">${x.cumprido ? '✔' : '⏱'}</span><div class="nm">${esc(x.nome)}<small>${x.quem ? '@' + esc(String(x.quem).replace(/^@/, '')) : (x.inicio && !x.cumprido ? 'em andamento' : '')}</small></div></li>`).join('')}</ol>` : '')
         + (rFila.length ? `<div class="sub-l"><span class="tg o">PRÓXIMOS GIROS</span></div><ol>${rFila.slice(0, 4).map((p, i) => `<li><span class="n">${i + 1}</span><div class="nm">Giro<small>${esc(p.quem)}</small></div></li>`).join('')}</ol>` : '')
@@ -971,7 +971,7 @@ function renderGeral() {
 
   // ---- JOGO DA CAPA ----
   const ultP = partidas(capaL).slice(-1)[0];
-  const cCapa = sc('s4', 'capa', 'JOGO DA CAPA', '',
+  const cCapa = sc('s4 c-capa', 'capa', 'JOGO DA CAPA', '',
     `<img class="arte" src="ic-capa.webp" alt="">` + (capaTop.length ? `<div class="tg-w"><span class="tg l">RANKING DE ${MESES[cal.m].toUpperCase()}</span></div>` + rank(capaTop, p => `<div class="nm">${esc(p.n)}<small>${plural(p.w, 'acerto', 'acertos')}</small></div><b class="val">${fmtN(p.p)}</b>`) : vazio(ABAS.capa.vazio))
     + (ultP ? `<div class="sub-l"><span class="tg c">ÚLTIMA PARTIDA</span></div><div class="capaHist">${ultP.map(capaTile).join('')}</div>` : '')
   );
@@ -1066,11 +1066,22 @@ document.addEventListener('click', e => {
   if (rb) { rkModo = rb.dataset.rk; if (rkModo === 'ano') carregarAno(); renderGeral(); }
 });
 
+let hashIdo = false;
+function irHash() {   // links do chat: /#cassino, #roleta, #capa, #fila, #flix
+  const h = location.hash.slice(1);
+  if (!['cassino', 'roleta', 'capa', 'fila', 'top', 'flix', 'jogos', 'ativ', 'como'].includes(h)) return true;
+  const el = document.querySelector('#geral .c-' + h) || $('sec-' + h);
+  if (el) el.scrollIntoView();
+  return !!el;
+}
+addEventListener('hashchange', irHash);
+
 function render() {
   if (!aba) aba = 'geral';
   $('pill').hidden = true;
   adminGeral();
   renderGeral();
+  if (!hashIdo && $('geral').children.length) { hashIdo = true; setTimeout(irHash, 900); }
 }
 
 
