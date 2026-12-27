@@ -521,7 +521,7 @@ ol li.sepl{padding:14px 0 6px}
 </style>
 <link rel="icon" href="icone.png">
 <link rel="stylesheet" href="oscar.css">
-<link rel="stylesheet" href="site.css?v=2712f">
+<link rel="stylesheet" href="site.css?v=2712g">
 <link rel="stylesheet" href="painel.css">
 </head>
 <body>
@@ -1033,10 +1033,12 @@ function renderGeral() {
   const html = hero
     + faixa('fila', livre ? 'No ar agora' : 'A fila', livre ? 'Jogo livre' : 'Quem vem depois, na ordem', livre ? cLivre : cFila)
     + faixa('jogos', 'Brinque com a live', 'Escolhe uma, segue os passos e acompanha o placar', cComo)
+    + '<div class="duo">'
     + faixa('top', verAno ? 'Bigodinhos do ano' : 'Bigodinhos do mês', 'Quem mais movimentou a forja', cTop)
-    + faixa('flix', 'BigoFlix', 'A sessão de filme da live, escolhida por vocês', `<div class="flix"><img class="flix-art" src="bigoflix.webp" alt="BigoFlix">${cFlix}<div class="flix-como"><b>Quer escolher o filme?</b><ol class="mini"><li><i>1</i><span>Pix de <strong>R$ 15</strong> ou mais no LivePix</span></li><li><i>2</i><span>Escreve <strong>FILME</strong> e o nome na mensagem</span></li><li><i>3</i><span>Teu pedido entra na fila aqui do lado</span></li></ol><button type="button" class="vermais" data-guia="flix">Ver o passo a passo</button></div></div>`)
+    + faixa('flix', 'BigoFlix', 'A sessão de filme da live, escolhida por vocês', `<div class="flix"><img class="flix-art" src="bigoflix.webp" alt="BigoFlix">${cFlix}</div>`)
+    + '</div>'
     + faixa('ativ', 'O que já rolou', `${fmtN(feitos.length)} pedidos atendidos em ${MESES[cal.m]}`, cAtiv)
-    ;   // ordem: ao vivo → fila → brincadeiras (com passo a passo) → ranking → BigoFlix → histórico
+    ;   // ordem: ao vivo → fila → brincadeiras (com passo a passo) → ranking + BigoFlix lado a lado → histórico
   sisResumo = { capaTop, ctop, hall, feitos: feitos.length, partidas: partidas(capaL).length };
   if (html !== geralHtml) { geralHtml = html; el.innerHTML = html; contadores(el); }
 }
