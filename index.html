@@ -286,7 +286,6 @@ footer { position: relative; z-index: 1; }
 .hero-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .hero-side img { height: 60px; max-width: 220px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(227,80,42,.35)); }
 .hero-side img.deadlock { height: 76px; }
-.hero-side img.gta { height: 84px; }   /* logo do GTA V (creme) é mais quadrada que as outras */
 .ldot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; vertical-align: middle; background: var(--mut); }
 .sc-chip.ok .ldot { background: var(--cor); box-shadow: 0 0 8px var(--cor); animation: pulsa 1.8s ease-in-out infinite; }
 @keyframes pulsa { 50% { opacity: .35; } }
@@ -387,7 +386,7 @@ nav button .dot { margin-left: 7px; }
 .pnrow.lives button:hover{background:color-mix(in srgb,var(--c) 30%,#0E1226)}
 .pnrow.lives button.on{background:var(--c);color:#0E1226;box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
 .pnrow.lives button.on::after{content:'NO AR';display:block;font-size:9px;letter-spacing:1.4px;margin-top:3px;opacity:.85}
-.lv-dbd{--c:#E5484D!important}.lv-over{--c:#F5A524!important}.lv-dead{--c:#2DD4BF!important}.lv-gta{--c:#4CAF50!important}.lv-livre{--c:#D6C7A1!important}.lv-limpar{--c:#9CA3AF!important;border-style:dashed!important}
+.lv-dbd{--c:#E5484D!important}.lv-over{--c:#F5A524!important}.lv-dead{--c:#2DD4BF!important}.lv-livre{--c:#D6C7A1!important}.lv-limpar{--c:#9CA3AF!important;border-style:dashed!important}
 @media(max-width:560px){.sc.st:has(.jar-r){grid-column:span 12}}
 @media(max-width:860px){.adm-grid{grid-template-columns:1fr}.pnrow.lives{grid-template-columns:1fr 1fr}}
 
@@ -522,7 +521,7 @@ ol li.sepl{padding:14px 0 6px}
 </style>
 <link rel="icon" href="icone.png">
 <link rel="stylesheet" href="oscar.css">
-<link rel="stylesheet" href="site.css?v=2712b">
+<link rel="stylesheet" href="site.css?v=2712c">
 <link rel="stylesheet" href="painel.css">
 </head>
 <body>
@@ -530,16 +529,12 @@ ol li.sepl{padding:14px 0 6px}
   <header>
     <!-- temas sazonais: coroa e selo só aparecem em Natal / Aniversário / Réveillon (na Forja ficam escondidos e nem carregam) -->
     <img id="enfeite" class="enfeite" width="1000" height="212" alt="" aria-hidden="true" hidden>
-    <div class="topo">
-      <a class="marca" href="#" data-go="inicio" title="Início"><img class="logo" src="logo.webp" width="900" height="256" alt="TIL JHIN"></a>
-      <nav class="abas" aria-label="Páginas"><button type="button" class="on" data-ir="geral">← Voltar ao início</button><button type="button" data-ir="oscar"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4l1 4H9z"/></svg><span>Rumo ao Oscar</span></button></nav>
-      <a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir pelo LivePix</a>
-    </div>
+    <div class="topo"><a class="marca" href="#" data-go="inicio" title="Início"><img class="logo" src="logo.webp" width="900" height="256" alt="TIL JHIN"></a></div>
     <img id="selo" class="selo" width="160" height="165" alt="" aria-hidden="true" hidden>
     <!-- modo admin: selo (só aparece com ?admin no link) -->
     <button id="admBadge" class="adm-badge" hidden></button>
   </header>
-  <nav class="menu" id="menu" aria-label="Menu desta página"><button type="button" data-go="fila"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Fila</span></button><button type="button" data-go="jogos"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/></svg><span>Brincadeiras</span></button><button type="button" data-go="top"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 18l-1-10 5 4 4-7 4 7 5-4-1 10"/></svg><span>Bigodinhos</span></button><button type="button" data-go="flix"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4M8 8L6 5M13 7l-2-3"/></svg><span>BigoFlix</span></button><button type="button" data-go="ativ"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Histórico</span></button></nav>
+  <nav class="menu" id="menu" aria-label="Menu desta página"><button type="button" data-go="fila"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Fila</span></button><button type="button" data-go="jogos"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/></svg><span>Brincadeiras</span></button><button type="button" data-go="top"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 18l-1-10 5 4 4-7 4 7 5-4-1 10"/></svg><span>Bigodinhos</span></button><button type="button" data-go="flix"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4M8 8L6 5M13 7l-2-3"/></svg><span>BigoFlix</span></button><button type="button" data-go="ativ"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Histórico</span></button><i class="sep"></i><div class="abas"><button type="button" class="on" data-ir="geral">← Voltar ao início</button><button type="button" data-ir="oscar"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4l1 4H9z"/></svg><span>Rumo ao Oscar</span></button></div><a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir pelo LivePix</a></nav>
 
   <div class="status" id="statusRow"><span id="pill" class="pill" hidden>sem conexão</span></div>
 
@@ -639,8 +634,8 @@ const ADMIN_SEG     = 2;    // no modo admin, busca mais rápido
 const CAL_SEG       = 60;   // de quanto em quanto tempo o calendário se atualiza
 const OFFLINE_MIN   = 30;   // sem atualização há X min = "live offline"
 
-const NOMES = { dbd: 'DBD', over: 'Overwatch', deadlock: 'Deadlock', gta: 'GTA V' };
-const EMB = { dbd: 'emb-dbd.webp', over: 'emb-over.webp', deadlock: 'emb-deadlock.webp', gta: 'emb-gta.webp' };
+const NOMES = { dbd: 'DBD', over: 'Overwatch', deadlock: 'Deadlock' };
+const EMB = { dbd: 'emb-dbd.webp', over: 'emb-over.webp', deadlock: 'emb-deadlock.webp' };
 const ABAS = {
   geral: { agora: '', vazio: '', outro: '', como: '' },
   dbd:  {  agora: 'KILLER AGORA', vazio: 'Nenhum killer na fila. Seja o primeiro!', outro: 'Overwatch',
@@ -649,8 +644,6 @@ const ABAS = {
           como: 'Mande um Pix pelo LivePix com o <b>nome do herói</b> na mensagem.<br><b>R$ 1</b> escolhe o herói da próxima partida.' },
   deadlock: { agora: 'HERÓI AGORA', vazio: 'Nenhum herói na fila. Seja o primeiro!', outro: 'outro jogo',
           como: 'Mande um Pix pelo LivePix com o <b>nome do herói do Deadlock</b> na mensagem.<br><b>R$ 1</b> escolhe o herói da próxima partida.' },
-  gta: { agora: 'PEDIDO AGORA', vazio: 'Nenhum pedido na fila. Seja o primeiro!', outro: 'outro jogo',
-          como: 'Mande um Pix pelo LivePix com o <b>seu pedido</b> para o GTA na mensagem.<br><b>R$ 1</b> faz o pedido da próxima rodada.' },
   flix: { agora: 'FILME DA SEMANA', vazio: 'Nenhum pedido de filme ainda.',
           como: 'Mande um Pix de <b>R$ 15</b> pelo LivePix com a palavra <b>filme</b> e o nome do filme na mensagem.' },
   roleta: { agora: 'GIRANDO AGORA', vazio: 'Nenhum giro na fila.', outro: '', como: '' },
@@ -755,7 +748,7 @@ async function linhasEntre(d1, d2) {
   };
   try {
     const [a, b, c] = await Promise.all([
-      pag(`${SUPABASE_URL}/rest/v1/tracker_hist?select=aba,quem,escolha,build,origem,feito_em&and=(feito_em.gte.${ini},feito_em.lt.${fim})&order=feito_em.asc`),
+      pag(`${SUPABASE_URL}/rest/v1/tracker_hist?select=aba,quem,escolha,build,origem,feito_em&aba=neq.gta&and=(feito_em.gte.${ini},feito_em.lt.${fim})&order=feito_em.asc`),
       pag(`${SUPABASE_URL}/rest/v1/roleta_hist?select=quem,resultado,jogo,created_at&and=(created_at.gte.${ini},created_at.lt.${fim})&order=created_at.asc`),
       pag(`${SUPABASE_URL}/rest/v1/capa_hist?select=partida,rodada,jogo,steam_id,quem,pontos,baralho,created_at&and=(created_at.gte.${ini},created_at.lt.${fim})&order=created_at.asc`)
     ]);
@@ -796,7 +789,7 @@ function rankDe(linhas, cass) {
   const P = q => { q = (q || '').toString().replace(/^@/, '').trim(); if (!q) return null; const k2 = q.toLowerCase(); return part[k2] || (part[k2] = { n: q, ped: 0, sub: 0, giro: 0, capa: 0, cass: 0 }); };
   linhas.forEach(l => {
     const o = P(l.quem); if (!o) return;
-    if (['dbd', 'over', 'deadlock', 'gta', 'flix'].includes(l.aba)) { o.ped++; if (['sub', 'resub', 'gift'].includes(l.origem)) o.sub++; }
+    if (['dbd', 'over', 'deadlock', 'flix'].includes(l.aba)) { o.ped++; if (['sub', 'resub', 'gift'].includes(l.origem)) o.sub++; }
     else if (l.aba === 'roleta') o.giro++;
     else if (l.aba === 'capa') o.capa++;
   });
@@ -805,7 +798,7 @@ function rankDe(linhas, cass) {
 }
 
 /* ---------- GERAL (painel do público: tudo da comunidade numa tela só) ---------- */
-const JOGOS = ['dbd', 'over', 'deadlock', 'gta'];
+const JOGOS = ['dbd', 'over', 'deadlock'];
 const IC = {
   grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>',
   live: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19a10 10 0 0 1 0-14"/></svg>',
@@ -858,7 +851,7 @@ function renderGeral() {
   const rAt = rDes.find(x => x.inicio && !x.cumprido) || rDes.find(x => !x.inicio);
 
   // ---- histórico do mês (calendário compartilhado) ----
-  const feitos = cal.linhas.filter(l => ['dbd', 'over', 'deadlock', 'gta', 'flix'].includes(l.aba));
+  const feitos = cal.linhas.filter(l => ['dbd', 'over', 'deadlock', 'flix'].includes(l.aba));
   const ativ = cal.linhas.filter(l => l.aba !== 'capa');
   const porDia = {};
   ativ.forEach(l => { const dd = new Date(l.feito_em).getDate(); porDia[dd] = (porDia[dd] || 0) + 1; });
@@ -887,7 +880,7 @@ function renderGeral() {
         <div class="redes"><a class="rede r-tw" href="https://www.twitch.tv/tiljhin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>Twitch</a><a class="rede r-kk" href="https://kick.com/tiljhin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg>Kick</a><a class="rede r-yt" href="https://www.youtube.com/@tiljhin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></div>
         <div class="h-data">${esc(dataTxt)}</div>
       </div>
-      <div class="h-art"><div class="h-enf"></div>${at ? `${retratoImg(k, at.escolha)}<div class="h-k">${ABAS[k].agora}</div><div class="h-n">${esc(at.escolha)}</div><div class="h-q">pedido de <b>${esc(at.quem)}</b>${tags(at)}</div>` : `<img src="${noAr ? 'emb-' + k + '.webp' : 'ic-live.webp'}" alt="">${livre ? `<div class="h-k">JOGO LIVRE</div><div class="h-n">${esc(livre)}</div>` : ''}`}
+      <div class="h-art">${at ? `${retratoImg(k, at.escolha)}<div class="h-k">${ABAS[k].agora}</div><div class="h-n">${esc(at.escolha)}</div><div class="h-q">pedido de <b>${esc(at.quem)}</b>${tags(at)}</div>` : `<img src="${noAr ? 'emb-' + k + '.webp' : 'ic-live.webp'}" alt="">${livre ? `<div class="h-k">JOGO LIVRE</div><div class="h-n">${esc(livre)}</div>` : ''}`}
         ${noAr ? `<img class="h-logo" src="logo-${k}.webp" alt="${NOMES[k]}">` : ''}</div>
     </section>`;
 
@@ -917,7 +910,7 @@ function renderGeral() {
   const proxC = proxL.length ? `<div class="prox"><div class="sub-l"><span class="tg o">PRÓXIMOS DA FILA · ${fila.length}</span></div>${proxL.map((p, i) => `<div class="prox-i">${retratoImg(k, p.escolha)}<div class="nm"><b>${esc(p.escolha)}</b>${tags(p)}<small>${esc(p.quem)}</small></div><span class="n">${i + 1}</span></div>`).join('')}</div>` : '';
   const cAgora = sc('s5', 'live', 'AGORA NA LIVE', '', agoraC + proxC, noAr ? `<span class="sc-chip ${aberta ? 'ok' : ''}">${aberta ? 'FILA ABERTA' : 'FILA FECHADA'}</span>` : '');
 
-  // ---- FILA: um conjunto por jogo (DBD / OVER / DEADLOCK / GTA), escolhido nas pastilhas ----
+  // ---- FILA: um conjunto por jogo (DBD / OVER / DEADLOCK), escolhido nas pastilhas ----
   const sel = JOGOS.includes(filaSel) ? filaSel : k;
   const dS = dados[sel]?.data || {}, onS = onlineAba(sel);
   const filaS = onS && Array.isArray(dS.fila) ? dS.fila : [];
@@ -965,7 +958,7 @@ function renderGeral() {
   );
 
   // ---- ROLETA ----
-  const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', gta: 'GTA V', livre: 'JOGO LIVRE' })[rd.jogo] || 'DBD';
+  const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', livre: 'JOGO LIVRE' })[rd.jogo] || 'DBD';
   const cRol = sc('s4 c-roleta', 'roleta', 'ROLETA', '',
     `<img class="arte" src="ic-roleta.webp" alt="">` + (rOn ? `<div class="g-num" data-cid="rol" data-cnt="${rFila.length}">${fmtN(rFila.length)}</div><div class="g-sub">${rFila.length === 1 ? 'giro na fila' : 'giros na fila'} · jogo na roda: ${jogoRol}${rd.dobro ? ' · doação vale em dobro' : ''}</div>`
         + (rDes.length ? `<div class="sub-l"><span class="tg l">DESAFIOS</span></div><ol>${rDes.slice(0, 6).map(x => `<li><span class="n">${x.cumprido ? '✔' : '⏱'}</span><div class="nm">${esc(x.nome)}<small>${x.quem ? '@' + esc(String(x.quem).replace(/^@/, '')) : (x.inicio && !x.cumprido ? 'em andamento' : '')}</small></div></li>`).join('')}</ol>` : '')
@@ -1010,7 +1003,7 @@ function renderGeral() {
     const n = porDia2[dd] || 0, nv = n ? 1 + Math.min(3, Math.floor(n / max2 * 3.999)) : 0;
     heat += `<${n ? 'button' : 'div'} class="hc${nv ? ' h' + nv : ''}${ehMes && dd === hojeD.getDate() ? ' hoje' : ''}${dd === dia ? ' sel' : ''}"${n ? ` data-dia="${dd}"` : ''} title="${n} em ${pad(dd)}/${pad(vis.m + 1)}">${dd}</${n ? 'button' : 'div'}>`;
   }
-  const NOMEJ = { dbd: 'DBD', over: 'OVER', deadlock: 'DEADLOCK', gta: 'GTA V', flix: 'BIGOFLIX', roleta: 'ROLETA' };
+  const NOMEJ = { dbd: 'DBD', over: 'OVER', deadlock: 'DEADLOCK', flix: 'BIGOFLIX', roleta: 'ROLETA' };
   const doDia = l => new Date(l.feito_em).getDate() === dia;
   const itensDia = dia ? ativ2.filter(doDia) : [];
   const partDia = dia ? partidas(capa2.filter(doDia)) : [];
@@ -1029,7 +1022,7 @@ function renderGeral() {
   const vivo = { cassino: cCass, roleta: cRol, capa: cCapa }[gu.id] || '';   // placar ao vivo da brincadeira escolhida
   const aba1 = x => `<button type="button" data-guia="${x.id}" class="${x.id === gu.id ? 'on' : ''}"><img src="${x.img}" alt=""><span>${x.nome}</span></button>`;
   const grupo = (rot, ids) => `<div class="g-grupo" style="--n:${ids.length}"><em>${rot}</em><div>${ids.map(i => aba1(GUIAS.find(x => x.id === i))).join('')}</div></div>`;
-  const cComo = `<div class="guias"><div class="g-tabs">${grupo('BRINCAR', ['cassino', 'roleta', 'capa'])}${grupo('FAZER UM PEDIDO', ['dbd', 'over', 'deadlock', 'gta', 'flix'])}</div>
+  const cComo = `<div class="guias"><div class="g-tabs">${grupo('BRINCAR', ['cassino', 'roleta', 'capa'])}${grupo('FAZER UM PEDIDO', ['dbd', 'over', 'deadlock', 'flix'])}</div>
     <div class="g-pal${vivo ? ' tem-vivo' : ''}"><div class="g-corpo"><div class="g-cab"><img src="${gu.img}" alt=""><div><h3>${gu.nome}</h3><p>${gu.oque}</p></div><b class="g-preco">${gu.preco}</b></div>
       <ol class="passos">${gu.passos.map(([t, d], i) => `<li><i>${i + 1}</i><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
       <div class="g-ex"><span>${gu.exRot}</span><code>${gu.ex}</code>${gu.pix ? `<a class="hbtn pri" href="${LIVEPIX}" target="_blank" rel="noopener">Abrir o LivePix</a>` : ''}</div>
@@ -1055,7 +1048,6 @@ const GUIAS = [
   { id: 'dbd', nome: 'Dead by Daylight', img: 'emb-dbd.webp', preco: 'R$ 1 · R$ 2 com build', pix: true, oque: 'Tu escolhe com qual killer eu jogo.', passos: PIX3('o killer', 'Nurse'), exRot: 'MENSAGEM DO PIX', ex: 'Nurse', dica: 'Sub, resub e gift também valem pedido. Dá para pedir com SUCOS (pontos do canal na Twitch).' },
   { id: 'over', nome: 'Overwatch', img: 'emb-over.webp', preco: 'R$ 1', pix: true, oque: 'Tu escolhe o herói que eu vou jogar.', passos: PIX3('o herói', 'Mercy'), exRot: 'MENSAGEM DO PIX', ex: 'Mercy', dica: 'Sub, resub e gift também valem pedido.' },
   { id: 'deadlock', nome: 'Deadlock', img: 'emb-deadlock.webp', preco: 'R$ 1', pix: true, oque: 'Tu escolhe o herói da próxima.', passos: PIX3('o herói', 'Haze'), exRot: 'MENSAGEM DO PIX', ex: 'Haze', dica: 'A fila só anda com a live nesse jogo.' },
-  { id: 'gta', nome: 'GTA V', img: 'emb-gta.webp', preco: 'R$ 1', pix: true, oque: 'Tu manda um pedido para eu cumprir no jogo.', passos: PIX3('o teu pedido', 'Só de moto'), exRot: 'MENSAGEM DO PIX', ex: 'Só de moto', dica: 'A fila só anda com a live nesse jogo.' },
   { id: 'flix', nome: 'BigoFlix', img: 'ic-flix.webp', preco: 'a partir de R$ 15', pix: true, oque: 'Noite de filme: tu escolhe o que a gente assiste.', passos: [['Abre o LivePix', 'Pix de <b>R$ 15</b> ou mais.'], ['Escreve FILME e o nome', 'As duas coisas na mensagem. Ex.: <b>FILME Shrek</b>.'], ['Acompanha a fila', 'O pedido aparece na seção BigoFlix deste site.']], exRot: 'MENSAGEM DO PIX', ex: 'FILME Shrek', dica: 'O filme da semana aparece na seção BigoFlix, com onde assistir.' },
   { id: 'roleta', nome: 'Roleta', img: 'ic-roleta.webp', preco: 'R$ 5 = 1 giro', pix: true, oque: 'O resultado vira desafio ou regra na minha próxima partida.', passos: [['Manda o Pix', 'Cada <b>R$ 5</b> dá um giro, até <b>5 giros</b> por doação.'], ['Escreve ROLETA', 'É só a palavra na mensagem do Pix.'], ['Vê eu sofrer', 'Voz demoníaca, tela preto e branco, jogar sem óculos...']], exRot: 'MENSAGEM DO PIX', ex: 'ROLETA', dica: 'Os desafios valendo aparecem no placar ao lado.' },
   { id: 'cassino', nome: 'Cassino', img: 'ic-ficha.webp', preco: 'de graça, com BIGOCOINS', pix: false, oque: 'Caça-níquel no chat, apostando a moeda da live.', passos: [['Junta BIGOCOINS', '5 a cada 10 min assistindo (subs ganham 3x), 300 ao seguir, 100 por R$ 1 doado.'], ['Digita no chat', '<b>!cassino 100</b> aposta 100. <b>!cassino tudo</b> aposta o saldo.'], ['Torce pelo bigode', 'Três <b>7 com bigode</b> levam o jarro inteiro.']], exRot: 'NO CHAT DA LIVE', ex: '!cassino 100', dica: '!points mostra teu saldo. !ranking mostra quem está no lucro no mês.' },
@@ -1064,7 +1056,7 @@ const GUIAS = [
 addEventListener('scroll', () => {
   let on = '';
   document.querySelectorAll('#menu [data-go]').forEach(b => { const el = $('sec-' + b.dataset.go); if (el && el.getBoundingClientRect().top < 160) on = b.dataset.go; });
-  document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('on', b.dataset.go === on));
+  document.querySelectorAll('#menu [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === on));
 }, { passive: true });
 let maisDia = 0;   // dia do histórico aberto por inteiro
 const PREMIO_ANO = '';   // escreva aqui o prêmio do ranking anual e ele aparece no card
@@ -1317,7 +1309,7 @@ function adminGeral() {
   const b = (txt, cmd, pri) => `<button data-cmd="${esc(cmd)}"${pri ? ' class="pri"' : ''}>${txt}</button>`;
   const lv = (txt, cmd, cls, k) => `<button class="${cls}${ativoK === k ? ' on' : ''}" data-cmd="${cmd}">${txt}</button>`;
   $('gAdmMain').innerHTML = sisPn('live', 'Jogo da live', '', `
-    <div class="pnrow lives">${lv('DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}${lv('GTA V', '!ctagta', 'lv-gta', 'gta')}</div>
+    <div class="pnrow lives">${lv('DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}</div>
     <div class="pnrow"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">JOGO LIVRE (SEM FILA)</button></div>`)
     + sisPn('lista', 'Controle da fila', '<span class="g-msg" id="pnMsg"></span>', `
     <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}<button class="perigo" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
@@ -1340,7 +1332,6 @@ function demoDados() {
       feitos: [it(7, 'Hillbilly', 'geovannarml'), it(8, 'Clown', 'itz_liitzy', 'doacao', true)], recusados: [it(9, 'Skull Merchant', 'itz_liitzy')] } },
     { id: 'over', updated_at: t(1), data: { ativo: false, aberta: true, fila: [it(10, 'Mercy', 'guia___'), it(11, 'Reaper', 'reyezgg')], feitos: [], recusados: [] } },
     { id: 'deadlock', updated_at: t(1), data: { ativo: false, aberta: true, fila: [it(12, 'Haze', 'letletica')], feitos: [], recusados: [] } },
-    { id: 'gta', updated_at: t(1), data: { ativo: false, aberta: true, fila: [it(16, 'Só de moto', 'reyezgg')], feitos: [], recusados: [] } },
     { id: 'flix', updated_at: t(1), data: { filme: { titulo: 'Robôs', onde: 'Disney+' }, fila: [it(13, 'Toy Story', 'guia___'), it(14, 'Coraline', 'reyezgg'), it(15, 'Shrek', 'chzem')] } },
     { id: 'roleta', updated_at: t(0), data: { jogo: 'dbd', girando: false, dobro: true, fila: [{ quem: 'guia___' }, { quem: 'chzem' }, { quem: 'letletica' }],
       desafios: [{ nome: 'Jogar de olhos fechados', quem: '@tiago', total: 300, inicio: t(1), cumprido: false }, { nome: 'Sem usar habilidade', quem: '@bia', total: 300, inicio: t(30), cumprido: true }] } },
@@ -1353,12 +1344,12 @@ function demoLinhas(y, m) {
   const hoje = new Date(), cur = y === undefined || (y === hoje.getFullYear() && m === hoje.getMonth());
   y = y === undefined ? hoje.getFullYear() : y; m = m === undefined ? hoje.getMonth() : m;
   const now = cur ? hoje : new Date(y, m + 1, 0, 23, 59), out = [], nomes = ['gustagomm', 'gustagomm', 'gustagomm', 'chzem', 'chzem', 'chzem', 'guia___', 'guia___', 'guia___', 'reyezgg', 'reyezgg', 'letletica', 'letletica', 'guidoceu', 'geovannarml', 'itz_liitzy'];
-  const esc3 = { dbd: ['Trapper', 'Nurse', 'Spirit', 'Wraith'], over: ['Mercy', 'Reaper', 'Tracer'], deadlock: ['Haze', 'Abrams'], gta: ['Só de moto', 'Sem mira'], flix: ['Robôs', 'Coraline'] };
+  const esc3 = { dbd: ['Trapper', 'Nurse', 'Spirit', 'Wraith'], over: ['Mercy', 'Reaper', 'Tracer'], deadlock: ['Haze', 'Abrams'], flix: ['Robôs', 'Coraline'] };
   let sd = 7 + m * 13; const rnd = n => { sd = (sd * 9301 + 49297) % 233280; return Math.floor(sd / 233280 * n); };
   for (let i = 0; i < 46; i++) {
     const d = new Date(y, m, 1 + rnd(now.getDate()), 14 + rnd(8), rnd(60));
     if (d > now) continue;
-    const a = ['dbd', 'dbd', 'dbd', 'over', 'deadlock', 'gta', 'flix'][rnd(7)];
+    const a = ['dbd', 'dbd', 'dbd', 'over', 'deadlock', 'flix'][rnd(6)];
     out.push({ aba: a, quem: nomes[rnd(nomes.length)], escolha: esc3[a][rnd(esc3[a].length)], build: rnd(4) === 0, origem: ['doacao', 'doacao', 'sub', 'pontos'][rnd(4)], feito_em: d.toISOString() });
   }
   for (let i = 0; i < 6; i++) { const d = new Date(y, m, 1 + rnd(now.getDate()), 20, rnd(60)); if (d <= now) out.push({ aba: 'roleta', quem: nomes[rnd(nomes.length)], escolha: 'Giro', build: false, origem: '', feito_em: d.toISOString() }); }
@@ -1391,7 +1382,7 @@ async function buscar() {
     dados = Object.fromEntries((await r.json()).map(l => [l.id, l]));
     if (!aba) aba = 'geral';
     // o HUD já aplicou o clique (a aba foi atualizada depois dele): libera o botão
-    const upd = Math.max(0, ...['dbd', 'over', 'deadlock', 'gta', 'flix'].map(k => new Date(dados[k]?.updated_at || 0).getTime()));
+    const upd = Math.max(0, ...['dbd', 'over', 'deadlock', 'flix'].map(k => new Date(dados[k]?.updated_at || 0).getTime()));
     Object.keys(pend).forEach(id => { if (upd > pend[id] || Date.now() - pend[id] > 15000) delete pend[id]; });
     render();
   } catch (e) {
@@ -1855,7 +1846,6 @@ ciclo();
     if (t === html.dataset.tema) return;
     html.dataset.tema = t; html.classList.toggle('sazonal', t !== 'forja');
     const en = $t('enfeite'), se = $t('selo');
-    html.style.setProperty('--enfeite', t === 'forja' ? 'none' : `url(${ARTE}${t}-enfeite.webp)`);
     if (t === 'forja') { en.hidden = se.hidden = true; en.removeAttribute('src'); se.removeAttribute('src'); }
     else { en.hidden = se.hidden = false; en.src = ARTE + t + '-enfeite.webp'; se.src = ARTE + t + '-selo.webp'; }
     para(); x.shadowBlur = 0; x.globalAlpha = 1; x.clearRect(0, 0, W, H);

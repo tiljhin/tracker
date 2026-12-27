@@ -139,27 +139,29 @@ body:not(.sis) #admTog{position:fixed;right:18px;bottom:18px;z-index:60;margin:0
 body:not(.sis) #gAdm{margin:0}
 @media(max-width:860px){.f-ativ .ativ-in{grid-template-columns:1fr;gap:24px}.f-ativ .ativ-in>div:first-child{position:static}.faixa{padding:42px 0 38px}.ft{font-size:26px}}
 
-/* TOPO + MENU + COMO FUNCIONA (27/12/2026) */
-header .enfeite,header .selo{display:none!important}
-.sazonal header{margin-bottom:0}
-header,header .topo{max-width:1240px;margin-inline:auto}
-.topo{gap:12px;padding:16px 0 14px;flex-wrap:wrap}
-.marca{margin-right:auto;display:block}.topo .logo{width:230px;margin:0;display:block}
-.topo .abas{margin:0}
-.topo .abas [data-ir="geral"]{display:none}
-.no-oscar .topo .abas [data-ir="geral"]{display:block}
-.topo .abas [data-ir="oscar"]{display:flex;align-items:center;gap:9px;background:linear-gradient(#b3203c,#6d0c22);border:1px solid #f0c566;color:#ffe3a3;font-weight:800;padding:11px 20px;border-radius:99px;box-shadow:0 0 22px #b3203c66}
-.topo .abas [data-ir="oscar"]:hover,.topo .abas [data-ir="oscar"].on{background:linear-gradient(#d12b4a,#86112b);color:#fff}
+/* TOPO: enfeite + logo no centro; menu com as seções e os dois botões (27/12/2026) */
+header .selo{display:none!important}
+header,header .topo,.sazonal header{max-width:1240px;margin:0 auto}
+header .topo{display:flex;flex-direction:column;align-items:center;padding:4px 0 16px}
+header .enfeite{width:min(560px,92%);margin:6px auto -12px}
+.marca{display:block}.topo .logo{width:400px;max-width:86vw;margin:0 auto;display:block}
 .li{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.menu{position:sticky;top:8px;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:0 auto;padding:6px;background:#170a06f2;border:1px solid #5a2e16;border-radius:18px;box-shadow:0 10px 30px #000a}
-.menu button{display:flex;align-items:center;gap:8px;background:none;border:0;border-radius:12px;color:#e6d2b6;font:700 14px Montserrat,sans-serif;padding:11px 16px;cursor:pointer}
+.menu{position:sticky;top:8px;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 16px);margin:0 auto;padding:6px;background:#170a06f2;border:1px solid #5a2e16;border-radius:18px;box-shadow:0 10px 30px #000a}
+.menu button{display:flex;align-items:center;gap:7px;background:none;border:0;border-radius:12px;color:#e6d2b6;font:700 13px Montserrat,sans-serif;padding:11px 12px;cursor:pointer}
 .menu button .li{color:var(--ouro)}
-.menu button:hover{background:#2f150b;color:#fff}
-.menu button.on{background:linear-gradient(#f0b96c,#d98c3c);color:#220d03}.menu button.on .li{color:#220d03}
-.no-oscar .menu{display:none}
+.menu>button:hover{background:#2f150b;color:#fff}
+.menu>button.on{background:#4a2010;color:#fff;box-shadow:inset 0 0 0 1px var(--ouro)}
+.menu .sep{width:1px;align-self:stretch;background:#5a2e16;margin:4px 6px}
+.menu .abas{display:flex;margin:0;gap:4px}
+.menu .abas button{flex:none;max-width:none;letter-spacing:0;text-transform:none;white-space:nowrap}
+.menu .abas [data-ir="geral"]{display:none}.no-oscar .menu .abas [data-ir="geral"]{display:flex}
+.menu .abas [data-ir="oscar"]{background:linear-gradient(#b3203c,#6d0c22);border:1px solid #f0c566;color:#ffe3a3;font-weight:800;padding:10px 16px}
+.menu .abas [data-ir="oscar"] .li{color:#ffe3a3}
+.menu .abas [data-ir="oscar"]:hover,.menu .abas [data-ir="oscar"].on{background:linear-gradient(#d12b4a,#86112b);color:#fff}
+.menu .hbtn.pri{border-radius:12px;padding:11px 16px;font:800 13px Montserrat,sans-serif;letter-spacing:0;white-space:nowrap}
+.no-oscar .menu>[data-go],.no-oscar .menu .sep{display:none}
 .hero2{max-width:1180px;margin:0 auto;gap:40px;padding:30px 0 44px}
 .h-art{width:480px}
-.h-enf{height:0}.sazonal .h-enf{height:auto;aspect-ratio:1000/212;background:var(--enfeite,none) center/contain no-repeat;margin-bottom:-6px}
 .h-ver{font:800 11px Montserrat,sans-serif;letter-spacing:.18em;color:var(--mut);margin:20px 0 8px}
 .redes{display:flex;flex-wrap:wrap;gap:10px}
 .rede{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;background:#1b0c07;border:1px solid #4a2614;color:#F3E4CC;font:700 14px Montserrat,sans-serif;text-decoration:none}
@@ -199,9 +201,10 @@ ol.passos p{font-size:14px;line-height:1.55;color:#cdb89c}ol.passos p b{display:
 .comof{margin:auto auto 0;background:none;border:0;color:var(--ouro);font:700 13px Montserrat,sans-serif;padding:16px 8px 0;cursor:pointer}.comof:hover{text-decoration:underline}
 @media(max-width:1000px){.flix{grid-template-columns:1fr;justify-items:center;max-width:520px}.flix>.sc,.flix-como{width:100%}.flix .flix-art{width:180px}ol.passos{grid-template-columns:1fr}}
 @media(max-width:620px){
-  header .topo{justify-content:center;gap:10px}.marca{margin:0 0 4px;width:100%}.topo .logo{width:200px;margin:0 auto}
-  .topo .hbtn,.topo .abas [data-ir="oscar"]{padding:10px 14px;font-size:12px}
-  .menu{position:static;width:100%;display:flex}.menu button{flex:1 1 30%;justify-content:center}.menu button{flex-direction:column;gap:5px;font-size:11px;padding:9px 2px}
+  header .enfeite{margin-bottom:-6px}
+  .menu{position:static;width:auto;margin:0 8px}.menu>button[data-go]{flex:1 1 30%;flex-direction:column;justify-content:center;gap:5px;font-size:11px;padding:9px 2px}
+  .menu .sep{display:none}.menu .abas{width:100%;justify-content:center}.menu .abas button,.menu .hbtn.pri{flex:1 1 0;justify-content:center;text-align:center;font-size:12px}
+  .menu .hbtn.pri{flex:1 1 100%}
   .redes{justify-content:center}.rede{padding:10px 14px}
   .g-corpo{padding:18px 16px}.g-ex .hbtn{margin:0 auto}
 }
@@ -230,3 +233,4 @@ ol.mini li{flex-wrap:nowrap}ol.mini li span{flex:1;min-width:0}
 .g-vivo .capaHist{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:6px;justify-items:center}
 .g-vivo .capaHist .tile,.g-vivo .capaHist .tile img{width:100%;max-width:84px;flex-basis:auto}.g-vivo .capaHist .tile img{height:auto;aspect-ratio:2/3;object-fit:cover}
 @media(max-width:1000px){.g-tabs{flex-direction:column;gap:12px}.g-pal.tem-vivo{grid-template-columns:1fr}.g-grupo>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.sis .menu{display:none!important}
