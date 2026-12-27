@@ -531,15 +531,15 @@ ol li.sepl{padding:14px 0 6px}
     <!-- temas sazonais: coroa e selo só aparecem em Natal / Aniversário / Réveillon (na Forja ficam escondidos e nem carregam) -->
     <img id="enfeite" class="enfeite" width="1000" height="212" alt="" aria-hidden="true" hidden>
     <div class="topo">
-      <img class="logo" src="logo.webp" width="900" height="256" alt="TIL JHIN">
-      <div class="ancoras"><button type="button" data-go="fila">Fila</button><button type="button" data-go="top">Bigodinhos</button><button type="button" data-go="flix">BigoFlix</button><button type="button" data-go="jogos">Brincadeiras</button><button type="button" data-go="ativ">Histórico</button></div>
-      <nav class="abas" aria-label="Seções"><button type="button" class="on" data-ir="geral">Início</button><button type="button" data-ir="oscar">Rumo ao Oscar</button></nav>
-      <a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir na live</a>
+      <a class="marca" href="#" data-go="inicio" title="Início"><img class="logo" src="logo.webp" width="900" height="256" alt="TIL JHIN"></a>
+      <nav class="abas" aria-label="Páginas"><button type="button" class="on" data-ir="geral">← Voltar ao início</button><button type="button" data-ir="oscar"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4l1 4H9z"/></svg><span>Rumo ao Oscar</span></button></nav>
+      <a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir pelo LivePix</a>
     </div>
     <img id="selo" class="selo" width="160" height="165" alt="" aria-hidden="true" hidden>
     <!-- modo admin: selo (só aparece com ?admin no link) -->
     <button id="admBadge" class="adm-badge" hidden></button>
   </header>
+  <nav class="menu" id="menu" aria-label="Menu desta página"><button type="button" data-go="fila"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Fila</span></button><button type="button" data-go="como"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.700M12 17h.01"/></svg><span>Como funciona</span></button><button type="button" data-go="top"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 18l-1-10 5 4 4-7 4 7 5-4-1 10"/></svg><span>Bigodinhos</span></button><button type="button" data-go="flix"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l17-4M8 8L6 5M13 7l-2-3"/></svg><span>BigoFlix</span></button><button type="button" data-go="jogos"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/></svg><span>Brincadeiras</span></button><button type="button" data-go="ativ"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Histórico</span></button></nav>
 
   <div class="status" id="statusRow"><span id="pill" class="pill" hidden>sem conexão</span></div>
 
@@ -883,10 +883,11 @@ function renderGeral() {
         <div class="h-live${noAr || livre ? ' on' : ''}">● ${noAr || livre ? 'AO VIVO AGORA' : 'LIVE OFFLINE'}</div>
         <h2>${saud},<br><em>Bigodinho.</em></h2>
         <p>${sub}</p>
-        <div class="hero-acts"><a class="hbtn pri" href="https://www.twitch.tv/tiljhin" target="_blank" rel="noopener">Ver o canal</a><a class="hbtn" href="${LIVEPIX}" target="_blank" rel="noopener">Pedir pelo LivePix</a></div>
+        <div class="h-ver">ASSISTA À LIVE</div>
+        <div class="redes"><a class="rede r-tw" href="https://www.twitch.tv/tiljhin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>Twitch</a><a class="rede r-kk" href="https://kick.com/tiljhin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg>Kick</a><a class="rede r-yt" href="https://www.youtube.com/@LivesdoTilJhin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></div>
         <div class="h-data">${esc(dataTxt)}</div>
       </div>
-      <div class="h-art">${at ? `${retratoImg(k, at.escolha)}<div class="h-k">${ABAS[k].agora}</div><div class="h-n">${esc(at.escolha)}</div><div class="h-q">pedido de <b>${esc(at.quem)}</b>${tags(at)}</div>` : `<img src="${noAr ? 'emb-' + k + '.webp' : 'ic-live.webp'}" alt="">${livre ? `<div class="h-k">JOGO LIVRE</div><div class="h-n">${esc(livre)}</div>` : ''}`}
+      <div class="h-art"><div class="h-enf"></div>${at ? `${retratoImg(k, at.escolha)}<div class="h-k">${ABAS[k].agora}</div><div class="h-n">${esc(at.escolha)}</div><div class="h-q">pedido de <b>${esc(at.quem)}</b>${tags(at)}</div>` : `<img src="${noAr ? 'emb-' + k + '.webp' : 'ic-live.webp'}" alt="">${livre ? `<div class="h-k">JOGO LIVRE</div><div class="h-n">${esc(livre)}</div>` : ''}`}
         ${noAr ? `<img class="h-logo" src="logo-${k}.webp" alt="${NOMES[k]}">` : ''}</div>
     </section>`;
 
@@ -946,7 +947,7 @@ function renderGeral() {
         <div class="fchips">${mt && mt.ano ? `<span>${esc(mt.ano)}</span>` : ''}${mt && mt.min ? `<span>${Math.floor(mt.min / 60)}h ${pad(mt.min % 60)}min</span>` : ''}${mt && mt.cls ? `<span class="cls">${esc(mt.cls)}</span>` : ''}${mt && mt.gen ? `<span>${esc(mt.gen)}</span>` : ''}</div>
         ${sv ? `<div class="svc" style="--sv:${sv.cor}">${sv.nome}</div>` : (fm.onde ? `<div class="who">${esc(fm.onde)}</div>` : '')}
         ${mt && mt.sin ? `<p class="sin">${esc(mt.sin)}</p>` : ''}</div></div>`
-    : vazio('Nenhum filme da semana definido.');
+    : '<div class="sem-filme"><b>Nenhum filme marcado ainda</b><p>O próximo pode ser o teu. Enquanto isso, dá uma olhada nos indicados do Oscar.</p></div>';
   const cFlix = sc('s7', 'film', 'BIGOFLIX', '',
     filmeH
     + (filmes.length ? `<div class="sub-l"><span class="tg o">NA FILA · ${filmes.length}</span></div><div class="rolagem"><ol>${filmes.map((p, i) => `<li><span class="n">${i + 1}</span><div class="nm">${esc(p.escolha)}<small>${esc(p.quem)}</small></div>${admOn ? botoes(p) + posBtns(i, true) : ''}</li>`).join('')}</ol></div>` : '')
@@ -1023,38 +1024,54 @@ function renderGeral() {
     `<div class="ativ-in"><div><div class="heat">${heat}</div><div class="heat-leg">MENOS <i></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> MAIS<span style="margin-left:auto">${fmtN(ativ2.length)} no mês</span></div></div><div>${listaDia}</div></div>`,
     `<span class="mnav"><button data-mes="-1" title="Mês anterior">‹</button><button data-mes="1" title="Próximo mês"${ehMes ? ' disabled' : ''}>›</button></span>`);
 
-  // ---- COMO PARTICIPAR (rodapé, uma linha só) ----
-  const ct = (img, tit, txt) => `<div class="ct">${img ? `<img src="${img}" alt="">` : ''}<b>${tit}</b><p>${txt}</p></div>`;
-  const cComo = `<section class="sc s12 como-box"><div class="sc-h"><span class="sc-i">${IC.info}</span><span class="sc-t">COMO PARTICIPAR</span><a class="hbtn pri" href="${LIVEPIX}" target="_blank" rel="noopener" style="margin-left:auto">PEDIR PELO LIVEPIX</a></div><div class="cts">`
-    + ct(EMB.dbd, 'DBD', 'Pix com o <b>nome do killer</b>. <b>R$ 1</b> escolhe, <b>R$ 2</b> com build.')
-    + ct(EMB.over, 'OVERWATCH', 'Pix com o <b>nome do herói</b>. <b>R$ 1</b> escolhe.')
-    + ct(EMB.deadlock, 'DEADLOCK', 'Pix com o <b>nome do herói</b>. <b>R$ 1</b> escolhe.')
-    + ct(EMB.gta, 'GTA V', 'Pix com o <b>seu pedido</b> na mensagem. <b>R$ 1</b> entra na fila.')
-    + ct('ic-flix.webp', 'BIGOFLIX', 'Pix de <b>R$ 15</b> com <b>filme</b> e o nome.')
-    + ct('ic-ficha.webp', 'CASSINO', '<b>!cassino</b> no chat e aposte BIGOCOINS. 7 com bigode leva o jarro.')
-    + ct('ic-roleta.webp', 'ROLETA', 'Cada <b>R$</b> de doação vira <b>giros</b>.')
-    + ct('ic-capa.webp', 'JOGO DA CAPA', 'Digite o <b>nome do jogo</b> no chat, sem comando.')
-    + `</div></section>`;
+  // ---- COMO FUNCIONA: um passo a passo por brincadeira (botão escolhe qual aparece) ----
+  const gu = GUIAS.find(x => x.id === guia) || GUIAS[0];
+  const cComo = `<div class="guias"><div class="g-tabs">${GUIAS.map(x => `<button type="button" data-guia="${x.id}" class="${x.id === gu.id ? 'on' : ''}"><img src="${x.img}" alt=""><span>${x.nome}</span></button>`).join('')}</div>
+    <div class="g-corpo"><div class="g-cab"><img src="${gu.img}" alt=""><div><h3>${gu.nome}</h3><p>${gu.oque}</p></div><b class="g-preco">${gu.preco}</b></div>
+      <ol class="passos">${gu.passos.map(([t, d], i) => `<li><i>${i + 1}</i><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+      <div class="g-ex"><span>${gu.exRot}</span><code>${gu.ex}</code>${gu.pix ? `<a class="hbtn pri" href="${LIVEPIX}" target="_blank" rel="noopener">Abrir o LivePix</a>` : ''}</div>
+      <p class="g-dica">${gu.dica}</p></div></div>`;
   // jogo livre: os dois cartões de fila viram um só, sem pedido nenhum
   const cLivre = sc('s12', 'live', 'JOGO LIVRE', '', `<div class="agora"><div><div class="tg-w"><span class="tg l">NO AR AGORA</span></div><div class="big">${esc(livre)}</div><div class="who">Sem fila hoje: ninguém precisa pedir nada. Gira a roleta, joga o cassino e fica pelo chat!</div></div></div>`, '<span class="sc-chip ok">SEM FILA</span>');
   const faixa = (id, tit, leg, corpo) => `<div class="faixa f-${id}" id="sec-${id}">${tit ? `<h2 class="ft">${tit}</h2><p class="fs">${leg}</p>` : ''}${corpo}</div>`;
   const html = hero
     + faixa('fila', livre ? 'No ar agora' : 'A fila', livre ? 'Jogo livre' : 'Quem vem depois, na ordem', livre ? cLivre : cFila)
+    + faixa('como', 'Como funciona', 'Primeira vez aqui? Escolhe uma e segue os passos', cComo)
     + faixa('top', verAno ? 'Bigodinhos do ano' : 'Bigodinhos do mês', 'Quem mais movimentou a forja', cTop)
-    + faixa('flix', '', '', `<img class="flix-art" src="bigoflix.webp" alt="BigoFlix">` + cFlix)
-    + faixa('jogos', 'Brinque com a live', 'Tudo pelo chat ou pelo Pix', `<div class="jogos">${cCass}${cRol}${cCapa}</div>`)
+    + faixa('flix', 'BigoFlix', 'A sessão de filme da live, escolhida por vocês', `<div class="flix"><img class="flix-art" src="bigoflix.webp" alt="BigoFlix">${cFlix}<div class="flix-como"><b>Quer escolher o filme?</b><ol class="mini"><li><i>1</i><span>Pix de <strong>R$ 15</strong> ou mais no LivePix</span></li><li><i>2</i><span>Escreve <strong>FILME</strong> e o nome na mensagem</span></li><li><i>3</i><span>Teu pedido entra na fila aqui do lado</span></li></ol><button type="button" class="vermais" data-guia="flix">Ver o passo a passo</button></div></div>`)
+    + faixa('jogos', 'Brinque com a live', 'Tudo pelo chat ou pelo Pix', `<div class="jogos">${[[cCass, 'cassino'], [cRol, 'roleta'], [cCapa, 'capa']].map(([c, g]) => c.replace(/<\/section>$/, `<button type="button" class="comof" data-guia="${g}">Como funciona →</button></section>`)).join('')}</div>`)
     + faixa('ativ', 'O que já rolou', `${fmtN(feitos.length)} pedidos atendidos em ${MESES[cal.m]}`, cAtiv)
-    + faixa('como', '', '', cComo);   // ordem: destaque do mês → números → ao vivo → extras → histórico → como participar
+    ;   // ordem: ao vivo → fila → como funciona → ranking → BigoFlix → brincadeiras → histórico
   sisResumo = { capaTop, ctop, hall, feitos: feitos.length, partidas: partidas(capaL).length };
   if (html !== geralHtml) { geralHtml = html; el.innerHTML = html; contadores(el); }
 }
 
 let filaSel = null;
+let guia = 'dbd';
+const PIX3 = (nome, ex) => [['Abre o LivePix', 'É o link <b>livepix.gg/tiljhin</b>. Não precisa criar conta.'], ['Escreve ' + nome, 'Na mensagem do Pix, do jeito que tu falaria. Ex.: <b>' + ex + '</b>.'], ['Espera tua vez', 'Teu nome aparece na fila aqui no site e na tela da live.']];
+const GUIAS = [
+  { id: 'dbd', nome: 'Dead by Daylight', img: 'emb-dbd.webp', preco: 'R$ 1 · R$ 2 com build', pix: true, oque: 'Tu escolhe com qual killer eu jogo.', passos: PIX3('o killer', 'Nurse'), exRot: 'MENSAGEM DO PIX', ex: 'Nurse', dica: 'Sub, resub e gift também valem pedido. Dá para pedir com SUCOS (pontos do canal na Twitch).' },
+  { id: 'over', nome: 'Overwatch', img: 'emb-over.webp', preco: 'R$ 1', pix: true, oque: 'Tu escolhe o herói que eu vou jogar.', passos: PIX3('o herói', 'Mercy'), exRot: 'MENSAGEM DO PIX', ex: 'Mercy', dica: 'Sub, resub e gift também valem pedido.' },
+  { id: 'deadlock', nome: 'Deadlock', img: 'emb-deadlock.webp', preco: 'R$ 1', pix: true, oque: 'Tu escolhe o herói da próxima.', passos: PIX3('o herói', 'Haze'), exRot: 'MENSAGEM DO PIX', ex: 'Haze', dica: 'A fila só anda com a live nesse jogo.' },
+  { id: 'gta', nome: 'GTA V', img: 'emb-gta.webp', preco: 'R$ 1', pix: true, oque: 'Tu manda um pedido para eu cumprir no jogo.', passos: PIX3('o teu pedido', 'Só de moto'), exRot: 'MENSAGEM DO PIX', ex: 'Só de moto', dica: 'A fila só anda com a live nesse jogo.' },
+  { id: 'flix', nome: 'BigoFlix', img: 'ic-flix.webp', preco: 'a partir de R$ 15', pix: true, oque: 'Noite de filme: tu escolhe o que a gente assiste.', passos: [['Abre o LivePix', 'Pix de <b>R$ 15</b> ou mais.'], ['Escreve FILME e o nome', 'As duas coisas na mensagem. Ex.: <b>FILME Shrek</b>.'], ['Acompanha a fila', 'O pedido aparece na seção BigoFlix deste site.']], exRot: 'MENSAGEM DO PIX', ex: 'FILME Shrek', dica: 'O filme da semana aparece na seção BigoFlix, com onde assistir.' },
+  { id: 'roleta', nome: 'Roleta', img: 'ic-roleta.webp', preco: 'R$ 5 = 1 giro', pix: true, oque: 'O resultado vira desafio ou regra na minha próxima partida.', passos: [['Manda o Pix', 'Cada <b>R$ 5</b> dá um giro, até <b>5 giros</b> por doação.'], ['Escreve ROLETA', 'É só a palavra na mensagem do Pix.'], ['Vê eu sofrer', 'Voz demoníaca, tela preto e branco, jogar sem óculos...']], exRot: 'MENSAGEM DO PIX', ex: 'ROLETA', dica: 'Os desafios valendo aparecem na seção Brincadeiras.' },
+  { id: 'cassino', nome: 'Cassino', img: 'ic-ficha.webp', preco: 'de graça, com BIGOCOINS', pix: false, oque: 'Caça-níquel no chat, apostando a moeda da live.', passos: [['Junta BIGOCOINS', '5 a cada 10 min assistindo (subs ganham 3x), 300 ao seguir, 100 por R$ 1 doado.'], ['Digita no chat', '<b>!cassino 100</b> aposta 100. <b>!cassino tudo</b> aposta o saldo.'], ['Torce pelo bigode', 'Três <b>7 com bigode</b> levam o jarro inteiro.']], exRot: 'NO CHAT DA LIVE', ex: '!cassino 100', dica: '!points mostra teu saldo. !ranking mostra quem está no lucro no mês.' },
+  { id: 'capa', nome: 'Jogo da Capa', img: 'ic-capa.webp', preco: 'de graça', pix: false, oque: 'Adivinha o jogo pela capa escondida.', passos: [['Espera a partida', 'Quando eu abro, a capa aparece borrada na tela.'], ['Digita o nome', 'Direto no chat, <b>sem comando</b>.'], ['Sobe no ranking', 'Cada acerto soma pontos no mês.']], exRot: 'NO CHAT DA LIVE', ex: 'Hollow Knight', dica: 'Também tem rodadas com personagens de DBD e Overwatch.' }
+];
+addEventListener('scroll', () => {
+  let on = '';
+  document.querySelectorAll('#menu [data-go]').forEach(b => { const el = $('sec-' + b.dataset.go); if (el && el.getBoundingClientRect().top < 160) on = b.dataset.go; });
+  document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('on', b.dataset.go === on));
+}, { passive: true });
 let maisDia = 0;   // dia do histórico aberto por inteiro
 const PREMIO_ANO = '';   // escreva aqui o prêmio do ranking anual e ele aparece no card
 const PESO = { ped: 5, sub: 5, giro: 3, capa: 2, cass: 1 };   // pontos do ranking do mês (dá pra mexer aqui)
 document.addEventListener('click', e => {
+  const gb = e.target.closest('[data-guia]');
+  if (gb) { guia = gb.dataset.guia; renderGeral(); if (!gb.closest('.g-tabs')) $('sec-como').scrollIntoView({ behavior: 'smooth' }); return; }
   const go = e.target.closest('[data-go]');
+  if (go && go.dataset.go === 'inicio') { e.preventDefault(); if (location.hash === '#oscar') document.querySelector('.abas [data-ir="geral"]').click(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (go) { if (location.hash === '#oscar') document.querySelector('.abas [data-ir="geral"]').click(); $('sec-' + go.dataset.go)?.scrollIntoView({ behavior: 'smooth' }); return; }
   const c = e.target.closest('#geral [data-sel]');
   if (c) { filaSel = c.dataset.sel; renderGeral(); return; }
@@ -1834,6 +1851,7 @@ ciclo();
     if (t === html.dataset.tema) return;
     html.dataset.tema = t; html.classList.toggle('sazonal', t !== 'forja');
     const en = $t('enfeite'), se = $t('selo');
+    html.style.setProperty('--enfeite', t === 'forja' ? 'none' : `url(${ARTE}${t}-enfeite.webp)`);
     if (t === 'forja') { en.hidden = se.hidden = true; en.removeAttribute('src'); se.removeAttribute('src'); }
     else { en.hidden = se.hidden = false; en.src = ARTE + t + '-enfeite.webp'; se.src = ARTE + t + '-selo.webp'; }
     para(); x.shadowBlur = 0; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
