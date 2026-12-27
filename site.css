@@ -234,3 +234,6 @@ ol.mini li{flex-wrap:nowrap}ol.mini li span{flex:1;min-width:0}
 .g-vivo .capaHist .tile,.g-vivo .capaHist .tile img{width:100%;max-width:84px;flex-basis:auto}.g-vivo .capaHist .tile img{height:auto;aspect-ratio:2/3;object-fit:cover}
 @media(max-width:1000px){.g-tabs{flex-direction:column;gap:12px}.g-pal.tem-vivo{grid-template-columns:1fr}.g-grupo>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body.sis .menu{display:none!important}
+/* telas médias: ícone em cima do nome para tudo caber numa linha só */
+@media(min-width:621px) and (max-width:1180px){.menu{flex-wrap:nowrap}.menu>button[data-go]{flex-direction:column;gap:4px;font-size:12px;padding:8px 9px}.menu .abas [data-ir],.menu .hbtn.pri{padding:11px 11px;font-size:12px}.menu .sep{margin:4px 2px}}
+@media(min-width:621px) and (max-width:760px){.menu{flex-wrap:wrap}}
