@@ -1152,12 +1152,48 @@ function contadores(root) {
 
 /* COMANDO ADMIN (só com ?admin + senha): bloco índigo no topo da GERAL — lives coloridas, fila, bigoflix; roleta e capa em caixas ao lado */
 let gAdmKey = '';
+/* chance e aposta máxima do cassino: o widget lê isto a cada 10 s; vazio = padrão (20% e 1.000) */
+const CF_PADRAO = { chance: 20, maximo: 1000 };
+async function cfMostrar() {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/cassino_config_get`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+    const c = await r.json(), el = document.getElementById('cfAgora');
+    if (!el) return;
+    const ch = c.chance ?? CF_PADRAO.chance, mx = c.maximo ?? CF_PADRAO.maximo;
+    el.textContent = `AGORA: ${ch}% DE VITÓRIA · APOSTA MÁX. ${mx ? fmtN(mx) : 'SEM LIMITE'}${c.chance == null && c.maximo == null ? ' (PADRÃO)' : ''}`;
+  } catch (e) { const el = document.getElementById('cfAgora'); if (el) el.textContent = 'sem conexão'; }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#cfAplicar, #cfPadrao');
+  if (!b) return;
+  if (!senha) return abrirPopup();
+  let chance = null, maximo = null;
+  if (b.id === 'cfAplicar') {
+    const c = $('cfChance').value.trim(), m = $('cfMax').value.trim();
+    if (!c && !m) return dmMsg('Preencha a chance ou a aposta máxima.', false);
+    chance = c === '' ? null : Math.trunc(Number(c));
+    maximo = m === '' ? null : Math.trunc(Number(m));
+    if (chance !== null && !(chance >= 0 && chance <= 60)) return dmMsg('A chance vai de 0 a 60%.', false);
+    if (maximo !== null && !(maximo >= 0 && maximo <= 1000000)) return dmMsg('Aposta máxima inválida.', false);
+    // campo vazio mantém o que já vale
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/cassino_config_get`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+      const atual = await r.json();
+      if (chance === null) chance = atual.chance;
+      if (maximo === null) maximo = atual.maximo;
+    } catch (err) { return dmMsg('⚠ sem conexão', false); }
+  }
+  const ok = await rpc('cassino_config_set', { segredo: senha, p_chance: chance, p_maximo: maximo });
+  dmMsg(ok ? '✓ aplicado (o cassino pega em ~10 s)' : '⚠ não foi: confira a senha', !!ok);
+  if (ok) { $('cfChance').value = ''; $('cfMax').value = ''; cfMostrar(); }
+});
+
 function adminGeral() {
   const box = $('gAdm');
   const on = ADMIN && !!senha;
   box.hidden = !on;
   $('capaCtl').hidden = !on;
-  if (!on) { $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = `<section class="sc pnl adm-box"><div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">CASSINO</span><span class="g-msg" id="casMsg"></span></div><div class="lbl">DAR BIGOCOINS</div><div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"><button type="button" id="dmConf">VER SALDO</button><button type="button" class="pri gb" id="dmDar">DAR</button></div><div class="lbl">MOEDAS EXTRAS NO JARRO</div><div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div></section>`;
+  if (!on) { $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = `<section class="sc pnl adm-box"><div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">CASSINO</span><span class="g-msg" id="casMsg"></span></div><div class="lbl">DAR BIGOCOINS</div><div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"><button type="button" id="dmConf">VER SALDO</button><button type="button" class="pri gb" id="dmDar">DAR</button></div><div class="lbl">MOEDAS EXTRAS NO JARRO</div><div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div><div class="lbl">SORTE E APOSTA · <span id="cfAgora">carregando…</span></div><div class="pnrow"><input id="cfChance" type="number" min="0" max="60" step="1" placeholder="chance de vitória (%)"><input id="cfMax" type="number" min="0" step="50" placeholder="aposta máxima (0 = sem limite)"><button type="button" class="pri gb" id="cfAplicar">APLICAR</button><button type="button" id="cfPadrao">VOLTAR AO PADRÃO</button></div></section>`; cfMostrar();
   const ativoK = JOGOS.find(k => dados[k]?.data?.ativo === true);
   const aberta = (dados[ativoK || 'dbd']?.data || {}).aberta !== false;
   const livreOn = !ativoK && !!livreAtual();
@@ -1382,7 +1418,7 @@ $('admForm').addEventListener('submit', async e => {
   admUI(); render();
 });
 
-async function darMoedas(extra) { try { const r = await fetch(`${SUPABASE_URL}/functions/v1/dar-moedas`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ segredo: senha, nome: $('dmNome').value, valor: $('dmValor').value }, extra || {})) }); return await r.json(); } catch (e) { return { ok: false, erro: 'sem conexão' }; } } const dmMsg = (t, ok) => { const m = $('casMsg'); if (!m) return; m.textContent = t; m.style.color = ok === true ? 'var(--cl)' : ok === false ? '#E3502A' : ''; }; document.addEventListener('click', async e => { const b = e.target.closest('#dmConf, #dmDar, #jxAdd'); if (!b) return; if (!senha) return abrirPopup(); if (b.id === 'dmConf') { dmMsg('conferindo…'); const r = await darMoedas({ so_conferir: true }); return dmMsg(r.ok ? `${r.nome} tem ${fmtN(r.saldo)} BIGOCOINS` : '⚠ ' + (r.erro || 'não foi'), !!r.ok); } if (b.id === 'dmDar') { const v = Math.trunc(Number($('dmValor').value)), n = $('dmNome').value.trim().replace(/^@/, ''); if (!n || !v) return dmMsg('Preencha o nome e a quantidade.', false); if (!confirm(`${v > 0 ? 'Dar' : 'Tirar'} ${fmtN(Math.abs(v))} BIGOCOINS ${v > 0 ? 'para' : 'de'} ${n}?`)) return; b.disabled = true; dmMsg('enviando…'); const r = await darMoedas(); b.disabled = false; if (r.ok) { dmMsg(`✓ ${r.nome}: ${fmtN(r.antes)} → ${fmtN(r.saldo)} BIGOCOINS`, true); $('dmValor').value = ''; } else dmMsg('⚠ ' + (r.erro || 'não foi'), false); return; } const v = Math.trunc(Number($('jxValor').value)); if (!(v > 0)) return dmMsg('Digite quanto somar ao jarro.', false); if (!confirm(`Somar ${fmtN(v)} BIGOCOINS ao jarro do cassino? (entra quando o widget do cassino estiver aberto)`)) return; const ok = await rpc('cassino_extra_add', { segredo: senha, p_valor: v }); dmMsg(ok ? `✓ ${fmtN(v)} a caminho do jarro (entra em ~4 s)` : '⚠ não foi: confira a senha', !!ok); if (ok) $('jxValor').value = ''; }); $('admSair').addEventListener('click', () => {
+async function darMoedas(extra) { try { const r = await fetch(`${SUPABASE_URL}/functions/v1/dar-moedas`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ segredo: senha, nome: $('dmNome').value, valor: $('dmValor').value }, extra || {})) }); return await r.json(); } catch (e) { return { ok: false, erro: 'sem conexão' }; } } const dmMsg = (t, ok) => { const m = $('casMsg'); if (!m) return; m.textContent = t; m.style.color = ok === true ? 'var(--cl)' : ok === false ? '#E3502A' : ''; }; document.addEventListener('click', async e => { const b = e.target.closest('#dmConf, #dmDar, #jxAdd'); if (!b) return; if (!senha) return abrirPopup(); if (b.id === 'dmConf') { dmMsg('conferindo…'); const r = await darMoedas({ so_conferir: true }); return dmMsg(r.ok ? `${r.nome} tem ${fmtN(r.saldo)} BIGOCOINS` : '⚠ ' + (r.erro || 'não foi'), !!r.ok); } if (b.id === 'dmDar') { const v = Math.trunc(Number($('dmValor').value)), n = $('dmNome').value.trim().replace(/^@/, ''); if (!n || !v) return dmMsg('Preencha o nome e a quantidade.', false); if (!confirm(`${v > 0 ? 'Dar' : 'Tirar'} ${fmtN(Math.abs(v))} BIGOCOINS ${v > 0 ? 'para' : 'de'} ${n}?`)) return; b.disabled = true; dmMsg('enviando…'); const r = await darMoedas(); b.disabled = false; if (r.ok) { dmMsg(`✓ ${r.nome}: ${fmtN(r.antes)} → ${fmtN(r.saldo)} BIGOCOINS`, true); $('dmValor').value = ''; } else dmMsg('⚠ ' + (r.erro || 'não foi'), false); return; } const v = Math.trunc(Number($('jxValor').value)); if (!(v > 0)) return dmMsg('Digite quanto somar ao jarro.', false); if (!confirm(`Somar ${fmtN(v)} BIGOCOINS ao jarro do cassino? (entra quando o widget do cassino estiver aberto)`)) return; const ok = await rpc('cassino_extra_add', { segredo: senha, p_valor: v }); dmMsg(ok ? `✓ ${fmtN(v)} a caminho do jarro (entra em ~10 s)` : '⚠ não foi: confira a senha', !!ok); if (ok) $('jxValor').value = ''; }); $('admSair').addEventListener('click', () => {
   senha = '';
   try { localStorage.removeItem('trkSenha'); } catch (e) {}
   $('admDlg').close();
