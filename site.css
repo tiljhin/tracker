@@ -237,3 +237,6 @@ body.sis .menu{display:none!important}
 /* telas médias: ícone em cima do nome para tudo caber numa linha só */
 @media(min-width:621px) and (max-width:1180px){.menu{flex-wrap:nowrap}.menu>button[data-go]{flex-direction:column;gap:4px;font-size:12px;padding:8px 9px}.menu .abas [data-ir],.menu .hbtn.pri{padding:11px 11px;font-size:12px}.menu .sep{margin:4px 2px}}
 @media(min-width:621px) and (max-width:760px){.menu{flex-wrap:wrap}}
+/* brilho atrás da arte: vai de ponta a ponta da tela e some suave, sem borda reta */
+.hero2::before{inset:-60px calc(50% - 50vw) 0;background:radial-gradient(440px 250px at calc(50% + 340px) 55%,#6a1c05aa,#6a1c0555 45%,transparent 100%)}
+@media(max-width:860px){.hero2::before{background:radial-gradient(70% 220px at 50% 72%,#6a1c05aa,transparent 100%)}}

@@ -521,7 +521,7 @@ ol li.sepl{padding:14px 0 6px}
 </style>
 <link rel="icon" href="icone.png">
 <link rel="stylesheet" href="oscar.css">
-<link rel="stylesheet" href="site.css?v=2712d">
+<link rel="stylesheet" href="site.css?v=2712e">
 <link rel="stylesheet" href="painel.css">
 </head>
 <body>
@@ -920,7 +920,7 @@ function renderGeral() {
   const chips = `<div class="gchips">${JOGOS.map(j => `<button class="gchip${j === sel ? ' on' : ''}" data-sel="${j}"><img src="${EMB[j]}" alt="">${NOMES[j].toUpperCase()}${j === ativoK ? '<span class="dot"></span>' : ''}</button>`).join('')}</div>`;
   let li = '';
   filaS.forEach((p, i) => {
-    if (p.origem === 'pontos' && (i === 0 || filaS[i - 1].origem !== 'pontos')) li += '<li class="sepl"><span class="tg o">PEDIDOS COM SUCOS</span></li>';
+    if (admOn && p.origem === 'pontos' && (i === 0 || filaS[i - 1].origem !== 'pontos')) li += '<li class="sepl"><span class="tg o">PEDIDOS COM SUCOS</span></li>';
     li += `<li><span class="n">${i + 1}</span>${admOn ? '' : retratoImg(sel, p.escolha)}<div class="nm">${esc(p.escolha)}${tags(p)}<small>${esc(p.quem)}</small></div>${admOn ? botoes(p) : ''}${admSel ? posBtns(i) : ''}</li>`;
   });
   recS.forEach((p, i) => { if (!i) li += '<li class="sepl"><span class="tg r">RECUSADOS</span></li>'; li += `<li class="risc"><span class="n">✕</span><div class="nm"><s>${esc(p.escolha)}</s><small>${esc(p.quem)}</small></div></li>`; });
