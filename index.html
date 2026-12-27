@@ -522,14 +522,19 @@ ol li.sepl{padding:14px 0 6px}
 </style>
 <link rel="icon" href="icone.png">
 <link rel="stylesheet" href="oscar.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="wrap wide">
   <header>
     <!-- temas sazonais: coroa e selo só aparecem em Natal / Aniversário / Réveillon (na Forja ficam escondidos e nem carregam) -->
     <img id="enfeite" class="enfeite" width="1000" height="212" alt="" aria-hidden="true" hidden>
-    <img class="logo" src="logo.webp" width="900" height="256" alt="TIL JHIN">
-    <div class="sub">Acompanhe a fila da live · Bigodinhos</div>
+    <div class="topo">
+      <img class="logo" src="logo.webp" width="900" height="256" alt="TIL JHIN">
+      <div class="ancoras"><button type="button" data-go="fila">Fila</button><button type="button" data-go="top">Bigodinhos</button><button type="button" data-go="flix">BigoFlix</button><button type="button" data-go="jogos">Brincadeiras</button><button type="button" data-go="ativ">Histórico</button></div>
+      <nav class="abas" aria-label="Seções"><button type="button" class="on" data-ir="geral">Início</button><button type="button" data-ir="oscar">Rumo ao Oscar</button></nav>
+      <a class="hbtn pri" href="https://livepix.gg/tiljhin" target="_blank" rel="noopener">Pedir na live</a>
+    </div>
     <img id="selo" class="selo" width="160" height="165" alt="" aria-hidden="true" hidden>
     <!-- modo admin: selo (só aparece com ?admin no link) -->
     <button id="admBadge" class="adm-badge" hidden></button>
@@ -537,8 +542,7 @@ ol li.sepl{padding:14px 0 6px}
 
   <div class="status" id="statusRow"><span id="pill" class="pill" hidden>sem conexão</span></div>
 
-  <nav class="abas" aria-label="Seções"><button type="button" class="on" data-ir="geral">GERAL</button><button type="button" data-ir="oscar">🏆 RUMO AO OSCAR</button></nav>
-
+  
   <!-- ADMIN: só aparece com ?admin + senha. Cor própria (índigo) pra você saber que é daqui que manda -->
   <div id="gAdm" hidden>
     <button id="admTog" class="adm-tog" type="button" title="Recolher / abrir o painel admin"><i>▲</i><span>PAINEL ADMIN</span></button>
@@ -858,20 +862,17 @@ function renderGeral() {
     : livre ? `A live está no ar com <b>${esc(livre)}</b> · jogo livre, sem fila hoje. Aproveita a roleta e o cassino!`
     : noAr ? `A live está no ar com <b>${NOMES[k]}</b> · fila ${aberta ? 'aberta' : 'fechada'} · <b>${fila.length}</b> ${fila.length === 1 ? 'pedido' : 'pedidos'} na fila.`
     : `A live está offline${L.updated_at ? ' · última atividade ' + haQuanto(L.updated_at) : ''}. Quando ela abrir, tudo aqui se atualiza sozinho.`;
-  const hero = `<section class="sc hero">
-      <div class="hero-ic"><img src="icone.png" alt="TJ"></div>
-      <div class="hero-txt">
-        <div class="hero-crumb">TIL JHIN · Painel da comunidade · ${esc(dataTxt)}</div>
-        <h2>${saud}, <em>Bigodinho</em></h2>
+  const at = noAr ? d.atual : null;
+  const hero = `<section class="hero2">
+      <div class="h-txt">
+        <div class="h-live${noAr || livre ? ' on' : ''}">● ${noAr || livre ? 'AO VIVO AGORA' : 'LIVE OFFLINE'}</div>
+        <h2>${saud},<br><em>Bigodinho.</em></h2>
         <p>${sub}</p>
-        <div class="hero-acts">
-          <a class="hbtn pri" href="${LIVEPIX}" target="_blank" rel="noopener">PEDIR PELO LIVEPIX</a>
-        </div>
+        <div class="hero-acts"><a class="hbtn pri" href="https://www.twitch.tv/tiljhin" target="_blank" rel="noopener">Ver o canal</a><a class="hbtn" href="${LIVEPIX}" target="_blank" rel="noopener">Pedir pelo LivePix</a></div>
+        <div class="h-data">${esc(dataTxt)}</div>
       </div>
-      <div class="hero-side">
-        <span class="sc-chip${noAr || livre ? ' ok' : ''}"><span class="ldot"></span>${noAr || livre ? 'AO VIVO' : 'OFFLINE'}</span>
-        ${noAr ? `<img class="${k}" src="logo-${k}.webp" alt="${NOMES[k]}">` : ''}
-      </div>
+      <div class="h-art">${at ? `${retratoImg(k, at.escolha)}<div class="h-k">${ABAS[k].agora}</div><div class="h-n">${esc(at.escolha)}</div><div class="h-q">pedido de <b>${esc(at.quem)}</b>${tags(at)}</div>` : `<img src="${noAr ? 'emb-' + k + '.webp' : 'ic-live.webp'}" alt="">${livre ? `<div class="h-k">JOGO LIVRE</div><div class="h-n">${esc(livre)}</div>` : ''}`}
+        ${noAr ? `<img class="h-logo" src="logo-${k}.webp" alt="${NOMES[k]}">` : ''}</div>
     </section>`;
 
   // ---- números em destaque ----
@@ -911,13 +912,13 @@ function renderGeral() {
   let li = '';
   filaS.forEach((p, i) => {
     if (p.origem === 'pontos' && (i === 0 || filaS[i - 1].origem !== 'pontos')) li += '<li class="sepl"><span class="tg o">PEDIDOS COM SUCOS</span></li>';
-    li += `<li><span class="n">${i + 1}</span><div class="nm">${esc(p.escolha)}${tags(p)}<small>${esc(p.quem)}</small></div>${admOn ? botoes(p) : ''}${admSel ? posBtns(i) : ''}</li>`;
+    li += `<li><span class="n">${i + 1}</span>${admOn ? '' : retratoImg(sel, p.escolha)}<div class="nm">${esc(p.escolha)}${tags(p)}<small>${esc(p.quem)}</small></div>${admOn ? botoes(p) : ''}${admSel ? posBtns(i) : ''}</li>`;
   });
   recS.forEach((p, i) => { if (!i) li += '<li class="sepl"><span class="tg r">RECUSADOS</span></li>'; li += `<li class="risc"><span class="n">✕</span><div class="nm"><s>${esc(p.escolha)}</s><small>${esc(p.quem)}</small></div></li>`; });
   const pausa = onS && dS.ativo !== true ? `<div class="g-mais">FILA PAUSADA · A LIVE ESTÁ EM ${esc((NOMES[ativoK] || 'OUTRO JOGO').toUpperCase())}</div>` : '';
   const feitC = feitS.length ? `<div class="sub-l"><span class="tg c">FEITOS NESTA LIVE · ${feitS.length}</span></div><ol>${feitS.map(i => `<li><span class="n">✔</span><div class="nm">${esc(i.escolha)}${i.build ? '<span class="tag">BUILD</span>' : ''}<small>${esc(i.quem)}</small></div></li>`).join('')}</ol>` : '';
   const cFila = sc('s7', 'list', `FILA · ${NOMES[sel].toUpperCase()}`, '',
-    chips + pausa + (li ? `<div class="rolagem"><ol>${li}</ol></div>` : vazio(onS ? ABAS[sel].vazio : 'Sem live neste jogo no momento.')) + feitC,
+    (admSel && admAtual ? `<div class="atual-adm">AGORA: <b>${esc(atual.escolha)}</b> · ${esc(atual.quem)}${admAtual}</div>` : '') + chips + pausa + (li ? `<div class="rolagem"><ol class="${admOn ? 'lista' : 'cartas'}">${li}</ol></div>` : vazio(onS ? ABAS[sel].vazio : 'Sem live neste jogo no momento.')) + feitC,
     `<span class="sc-chip">${filaS.length} ${filaS.length === 1 ? 'PEDIDO' : 'PEDIDOS'}</span>`);
 
   // ---- BIGOFLIX ----
@@ -939,23 +940,26 @@ function renderGeral() {
 
   // ---- CASSINO ----
   const hall = Array.isArray(cd.hall) ? cd.hall : [];
-  const cCass = sc('s5', 'coin', 'CASSINO', '',
-    (ctop.length ? `<div class="tg-w"><span class="tg l">LÍDERES${cd.mesNome ? ' · ' + esc(cd.mesNome).toUpperCase() : ' DO MÊS'}</span></div>` + rank(ctop.slice(0, 5), p => `<div class="nm">${esc(p.nome)}<small>${plural(p.giros, 'giro', 'giros')} · ${plural(p.vitorias, 'vitória', 'vitórias')}</small></div><b class="val">+${fmtN(p.liquido)}</b>`) : vazio(ABAS.cassino.vazio))
+  const jarro = cd.jarro !== undefined
+    ? `<div class="jarrao">${pote(jvPct, jcheio)}<div class="g-num" data-cid="jarro" data-cnt="${jv}">${fmtN(jv)}</div><div class="g-sub">${moeda} no jarro · ${Math.min(100, Math.round(jvPct / jcheio * 100))}% do pote</div></div>`
+    : `<div class="jarrao"><img class="arte" src="ic-jarro.webp" alt=""><div class="g-sub">cassino sem dados</div></div>`;
+  const cCass = sc('s4', 'coin', 'CASSINO', '',
+    jarro + (ctop.length ? `<div class="tg-w"><span class="tg l">LÍDERES${cd.mesNome ? ' · ' + esc(cd.mesNome).toUpperCase() : ' DO MÊS'}</span></div>` + rank(ctop.slice(0, 5), p => `<div class="nm">${esc(p.nome)}<small>${plural(p.giros, 'giro', 'giros')} · ${plural(p.vitorias, 'vitória', 'vitórias')}</small></div><b class="val">+${fmtN(p.liquido)}</b>`) : vazio(ABAS.cassino.vazio))
     + (hall.length ? `<div class="sub-l"><span class="tg o">HALL DOS JACKPOTS</span></div><ol>${hall.slice(0, 3).map(x => `<li><span class="n ouro">7</span><div class="nm">${esc(x.n)}<small>${haQuanto(x.em)}</small></div><b class="val">+${fmtN(x.v)}</b></li>`).join('')}</ol>` : '')
   );
 
   // ---- ROLETA ----
   const jogoRol = ({ over: 'OVERWATCH', deadlock: 'DEADLOCK', gta: 'GTA V', livre: 'JOGO LIVRE' })[rd.jogo] || 'DBD';
   const cRol = sc('s4', 'roleta', 'ROLETA', '',
-    rOn ? `<div class="g-num" data-cid="rol" data-cnt="${rFila.length}">${fmtN(rFila.length)}</div><div class="g-sub">${rFila.length === 1 ? 'giro na fila' : 'giros na fila'} · jogo na roda: ${jogoRol}${rd.dobro ? ' · doação vale em dobro' : ''}</div>`
+    `<img class="arte" src="ic-roleta.webp" alt="">` + (rOn ? `<div class="g-num" data-cid="rol" data-cnt="${rFila.length}">${fmtN(rFila.length)}</div><div class="g-sub">${rFila.length === 1 ? 'giro na fila' : 'giros na fila'} · jogo na roda: ${jogoRol}${rd.dobro ? ' · doação vale em dobro' : ''}</div>`
         + (rDes.length ? `<div class="sub-l"><span class="tg l">DESAFIOS</span></div><ol>${rDes.slice(0, 6).map(x => `<li><span class="n">${x.cumprido ? '✔' : '⏱'}</span><div class="nm">${esc(x.nome)}<small>${x.quem ? '@' + esc(String(x.quem).replace(/^@/, '')) : (x.inicio && !x.cumprido ? 'em andamento' : '')}</small></div></li>`).join('')}</ol>` : '')
         + (rFila.length ? `<div class="sub-l"><span class="tg o">PRÓXIMOS GIROS</span></div><ol>${rFila.slice(0, 4).map((p, i) => `<li><span class="n">${i + 1}</span><div class="nm">Giro<small>${esc(p.quem)}</small></div></li>`).join('')}</ol>` : '')
-        : vazio('Roleta offline. Doações viram giros quando a live abre.'));
+        : vazio('Roleta offline. Doações viram giros quando a live abre.')));
 
   // ---- JOGO DA CAPA ----
   const ultP = partidas(capaL).slice(-1)[0];
-  const cCapa = sc('s8', 'capa', 'JOGO DA CAPA', '',
-    (capaTop.length ? `<div class="tg-w"><span class="tg l">RANKING DE ${MESES[cal.m].toUpperCase()}</span></div>` + rank(capaTop, p => `<div class="nm">${esc(p.n)}<small>${plural(p.w, 'acerto', 'acertos')}</small></div><b class="val">${fmtN(p.p)}</b>`) : vazio(ABAS.capa.vazio))
+  const cCapa = sc('s4', 'capa', 'JOGO DA CAPA', '',
+    `<img class="arte" src="ic-capa.webp" alt="">` + (capaTop.length ? `<div class="tg-w"><span class="tg l">RANKING DE ${MESES[cal.m].toUpperCase()}</span></div>` + rank(capaTop, p => `<div class="nm">${esc(p.n)}<small>${plural(p.w, 'acerto', 'acertos')}</small></div><b class="val">${fmtN(p.p)}</b>`) : vazio(ABAS.capa.vazio))
     + (ultP ? `<div class="sub-l"><span class="tg c">ÚLTIMA PARTIDA</span></div><div class="capaHist">${ultP.map(capaTile).join('')}</div>` : '')
   );
 
@@ -965,8 +969,8 @@ function renderGeral() {
   const det = o => [o.ped && plural(o.ped, 'pedido', 'pedidos'), o.sub && plural(o.sub, 'sub', 'subs'), o.giro && plural(o.giro, 'giro', 'giros'), o.capa && plural(o.capa, 'acerto', 'acertos'), o.cass && plural(o.cass, 'giro no cassino', 'giros no cassino')].filter(Boolean).join(' · ');
   const cTop = sc('s12', 'trofeu', verAno ? 'BIGODINHOS DO ANO' : 'BIGODINHOS DO MÊS', '',
     rk.length
-      ? `<div class="vip"><div class="vip-l"><div class="vip-top">${avatar(rk[0].n, 'lg')}<div class="vip-k"><img class="icx vk" src="ic-coroa.webp" alt=""> ${verAno ? 'BIGODINHO DO ANO · ' + hojeD.getFullYear() : 'VIP DO MÊS · ' + MESES[cal.m].toUpperCase()}</div></div><div class="vip-n">${esc(rk[0].n)}</div><div class="vip-p"><b data-cid="vip" data-cnt="${rk[0].pts}">${fmtN(rk[0].pts)}</b> pontos</div><div class="vip-d">${det(rk[0])}</div></div>
-          <div class="vip-r">${rk.length > 1 ? rank(rk.slice(1), p => `${avatar(p.n, 'sm')}<div class="nm">${esc(p.n)}<small>${det(p)}</small></div><b class="val">${fmtN(p.pts)} pts</b>`).replace('<ol>', '<ol start="2">').replace(/<span class="n(?: ouro| pod)?">(\d+)<\/span>/g, (m, d) => `<span class="n${+d + 1 <= 3 ? ' pod' : ''}">${+d + 1}</span>`) : ''}</div></div>
+      ? `<div class="pod">${[1, 0, 2].filter(i => rk[i]).map(i => { const p = rk[i]; return `<div class="pd p${i + 1}">${i === 0 ? '<img class="coroa" src="ic-coroa.webp" alt="">' : ''}${avatar(p.n, i === 0 ? 'lg' : 'md')}<div class="pd-l">${i === 0 ? (verAno ? 'BIGODINHO DO ANO · ' + hojeD.getFullYear() : 'VIP DO MÊS · ' + MESES[cal.m].toUpperCase()) : (i + 1) + 'º LUGAR'}</div><b class="pd-n">${esc(p.n)}</b><div class="pd-p"${i === 0 ? ` data-cid="vip" data-cnt="${p.pts}"` : ''}>${fmtN(p.pts)}</div><small>pontos</small><small class="pd-d">${det(p)}</small></div>`; }).join('')}</div>
+         ${rk.length > 3 ? `<div class="pod-r">${rk.slice(3).map((p, i) => `<div>${avatar(p.n, 'sm')}<div class="nm">${i + 4}º ${esc(p.n)}<small>${det(p)}</small></div><b class="val">${fmtN(p.pts)} pts</b></div>`).join('')}</div>` : ''}
          <div class="regra">COMO SOMA: pedido atendido ${PESO.ped} · sub/resub/gift +${PESO.sub} · giro na roleta ${PESO.giro} · acerto na capa ${PESO.capa} · giro no cassino ${PESO.cass}${verAno ? ' (no ano o cassino não entra: o ranking dele zera todo mês)' : ''}${verAno && PREMIO_ANO ? `<br>🎁 PRÊMIO DO ANO: ${esc(PREMIO_ANO)}` : ''}</div>`
       : vazio(verAno && !ano.linhas ? 'Carregando o ano…' : 'Ninguém pontuou ainda. Pede, gira, joga: tudo soma!'),
     `<span class="gchips" style="margin:0 0 0 auto"><button class="gchip${verAno ? '' : ' on'}" data-rk="mes">MÊS</button><button class="gchip${verAno ? ' on' : ''}" data-rk="ano">ANO</button></span>`);
@@ -1018,7 +1022,14 @@ function renderGeral() {
     + `</div></section>`;
   // jogo livre: os dois cartões de fila viram um só, sem pedido nenhum
   const cLivre = sc('s12', 'live', 'JOGO LIVRE', '', `<div class="agora"><div><div class="tg-w"><span class="tg l">NO AR AGORA</span></div><div class="big">${esc(livre)}</div><div class="who">Sem fila hoje: ninguém precisa pedir nada. Gira a roleta, joga o cassino e fica pelo chat!</div></div></div>`, '<span class="sc-chip ok">SEM FILA</span>');
-  const html = hero + cTop + stats + (livre ? cLivre : cAgora + cFila) + cFlix + cCass + cRol + cCapa + cAtiv + cComo;   // ordem: destaque do mês → números → ao vivo → extras → histórico → como participar
+  const faixa = (id, tit, leg, corpo) => `<div class="faixa f-${id}" id="sec-${id}">${tit ? `<h2 class="ft">${tit}</h2><p class="fs">${leg}</p>` : ''}${corpo}</div>`;
+  const html = hero
+    + faixa('fila', livre ? 'No ar agora' : 'A fila', livre ? 'Jogo livre' : 'Quem vem depois, na ordem', livre ? cLivre : cFila)
+    + faixa('top', verAno ? 'Bigodinhos do ano' : 'Bigodinhos do mês', 'Quem mais movimentou a forja', cTop)
+    + faixa('flix', '', '', `<img class="flix-art" src="bigoflix.webp" alt="BigoFlix">` + cFlix)
+    + faixa('jogos', 'Brinque com a live', 'Tudo pelo chat ou pelo Pix', `<div class="jogos">${cCass}${cRol}${cCapa}</div>`)
+    + faixa('ativ', 'O que já rolou', `${fmtN(feitos.length)} pedidos atendidos em ${MESES[cal.m]}`, cAtiv)
+    + faixa('como', '', '', cComo);   // ordem: destaque do mês → números → ao vivo → extras → histórico → como participar
   if (html !== geralHtml) { geralHtml = html; el.innerHTML = html; contadores(el); }
 }
 
@@ -1026,6 +1037,8 @@ let filaSel = null;
 const PREMIO_ANO = '';   // escreva aqui o prêmio do ranking anual e ele aparece no card
 const PESO = { ped: 5, sub: 5, giro: 3, capa: 2, cass: 1 };   // pontos do ranking do mês (dá pra mexer aqui)
 document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { if (location.hash === '#oscar') document.querySelector('.abas [data-ir="geral"]').click(); $('sec-' + go.dataset.go)?.scrollIntoView({ behavior: 'smooth' }); return; }
   const c = e.target.closest('#geral [data-sel]');
   if (c) { filaSel = c.dataset.sel; renderGeral(); return; }
   const dd = e.target.closest('#geral [data-dia]');
