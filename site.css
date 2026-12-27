@@ -177,7 +177,7 @@ ol.mini li{display:flex;align-items:center;gap:10px;font-size:14px;color:#cdb89c
 ol.mini i,.passos i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--cor);color:#180802;font:800 13px Montserrat,sans-serif;display:grid;place-items:center;flex:none}
 
 .guias{max-width:1100px;margin:0 auto}
-.g-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.g-tabs{margin-bottom:14px}
 .g-tabs button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:18px;background:#140906cc;border:1px solid #3d1f11;color:#cdb89c;font:700 12px/1.25 Montserrat,sans-serif;cursor:pointer}
 .g-tabs img{width:44px;height:44px;object-fit:contain}
 .g-tabs button:hover{border-color:var(--ouro)}
@@ -197,11 +197,11 @@ ol.passos p{font-size:14px;line-height:1.55;color:#cdb89c}ol.passos p b{display:
 .g-dica{margin-top:14px;font-size:13px;color:var(--mut)}
 .jogos .sc{display:flex;flex-direction:column}
 .comof{margin:auto auto 0;background:none;border:0;color:var(--ouro);font:700 13px Montserrat,sans-serif;padding:16px 8px 0;cursor:pointer}.comof:hover{text-decoration:underline}
-@media(max-width:1000px){.flix{grid-template-columns:1fr;justify-items:center;max-width:520px}.flix>.sc,.flix-como{width:100%}.flix .flix-art{width:180px}.g-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}ol.passos{grid-template-columns:1fr}}
+@media(max-width:1000px){.flix{grid-template-columns:1fr;justify-items:center;max-width:520px}.flix>.sc,.flix-como{width:100%}.flix .flix-art{width:180px}ol.passos{grid-template-columns:1fr}}
 @media(max-width:620px){
   header .topo{justify-content:center;gap:10px}.marca{margin:0 0 4px;width:100%}.topo .logo{width:200px;margin:0 auto}
   .topo .hbtn,.topo .abas [data-ir="oscar"]{padding:10px 14px;font-size:12px}
-  .menu{position:static;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.menu button{flex-direction:column;gap:5px;font-size:11px;padding:9px 2px}
+  .menu{position:static;width:100%;display:flex}.menu button{flex:1 1 30%;justify-content:center}.menu button{flex-direction:column;gap:5px;font-size:11px;padding:9px 2px}
   .redes{justify-content:center}.rede{padding:10px 14px}
   .g-corpo{padding:18px 16px}.g-ex .hbtn{margin:0 auto}
 }
@@ -211,3 +211,22 @@ ol.passos p{font-size:14px;line-height:1.55;color:#cdb89c}ol.passos p b{display:
 @media(max-width:860px){.h-art{width:100%}.f-flix{padding:42px 0 38px}}
 ol.mini li{flex-wrap:nowrap}ol.mini li span{flex:1;min-width:0}
 .faixa{scroll-margin-top:70px}
+
+/* BRINQUE COM A LIVE = passo a passo + placar na mesma seção */
+.guias{max-width:1180px}
+.g-tabs{display:flex;gap:18px}
+.g-grupo{flex:var(--n) 1 0;min-width:0}
+.g-grupo em{display:block;text-align:center;font:800 11px Montserrat,sans-serif;font-style:normal;letter-spacing:.18em;color:var(--mut);margin-bottom:8px}
+.g-grupo>div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.g-grupo button{width:100%}
+.g-pal.tem-vivo{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:14px;align-items:stretch}
+.tem-vivo ol.passos{grid-template-columns:1fr;gap:10px}
+.tem-vivo ol.passos li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding:14px 16px}
+.tem-vivo ol.passos li i{grid-row:span 2}.tem-vivo ol.passos b{margin:3px 0 4px}
+.g-vivo .sc{height:100%;box-sizing:border-box;margin:0;background:linear-gradient(#1c0c07,#110705);border:1px solid #3d1f11;border-radius:24px;padding:24px 22px}
+.g-vivo .sc-h{justify-content:center;margin-bottom:6px}.g-vivo .sc-i{display:none}.g-vivo .sc-t{font-size:20px;letter-spacing:1px;color:var(--cl)}
+.g-vivo .arte,.g-vivo .jarrao .pote{display:block;width:120px;height:136px;object-fit:contain;margin:0 auto 4px;flex:none;filter:drop-shadow(0 8px 24px #e3502a55)}
+.g-vivo .jarrao,.g-vivo .g-num,.g-vivo .g-sub{text-align:center}.g-vivo .g-num{font-size:34px}.g-vivo .g-sub{margin-bottom:12px}
+.g-vivo .capaHist{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:6px;justify-items:center}
+.g-vivo .capaHist .tile,.g-vivo .capaHist .tile img{width:100%;max-width:84px;flex-basis:auto}.g-vivo .capaHist .tile img{height:auto;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:1000px){.g-tabs{flex-direction:column;gap:12px}.g-pal.tem-vivo{grid-template-columns:1fr}.g-grupo>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
