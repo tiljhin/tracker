@@ -210,3 +210,4 @@ ol.passos p{font-size:14px;line-height:1.55;color:#cdb89c}ol.passos p b{display:
 @media(max-width:1000px){.f-flix .flix>.sc,.f-flix .flix-como{width:100%}}
 @media(max-width:860px){.h-art{width:100%}.f-flix{padding:42px 0 38px}}
 ol.mini li{flex-wrap:nowrap}ol.mini li span{flex:1;min-width:0}
+.faixa{scroll-margin-top:70px}
