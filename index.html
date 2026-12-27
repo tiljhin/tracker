@@ -523,6 +523,7 @@ ol li.sepl{padding:14px 0 6px}
 <link rel="icon" href="icone.png">
 <link rel="stylesheet" href="oscar.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="painel.css">
 </head>
 <body>
 <div class="wrap wide">
@@ -546,11 +547,24 @@ ol li.sepl{padding:14px 0 6px}
   <!-- ADMIN: só aparece com ?admin + senha. Cor própria (índigo) pra você saber que é daqui que manda -->
   <div id="gAdm" hidden>
     <button id="admTog" class="adm-tog" type="button" title="Recolher / abrir o painel admin"><i>▲</i><span>PAINEL ADMIN</span></button>
+    <aside class="sis-lat">
+      <img src="logo.webp" alt="TIL JHIN">
+      <button type="button" data-p="live" class="on">Comando da live</button>
+      <button type="button" data-p="cas">Cassino</button>
+      <button type="button" data-p="flix">BigoFlix</button>
+      <button type="button" data-p="rol">Roleta</button>
+      <button type="button" data-p="capa">Jogo da Capa</button>
+      <span class="sis-fim"></span>
+      <button type="button" id="sisSite">Ver o site</button>
+      <button type="button" id="sisConta">Tema e sair</button>
+    </aside>
+    <div class="sis-top"><h1 id="sisTit">Comando da live</h1><span id="sisMsg"></span><span id="sisLive"></span></div>
     <div id="gAdmBody" class="adm-grid">
-    <div class="adm-col"><div id="gAdmMain"></div><div id="gAdmFlix"></div><div id="gAdmCas"></div></div>
-    <div class="adm-side">
-      <div id="gAdmRol"></div>
-      <div id="capaCtl" class="card adm-box" hidden>
+      <div data-sec="live" id="gAdmMain"></div><div data-sec="live" id="gAdmFila"></div>
+      <div data-sec="cas" id="gAdmCas"></div>
+      <div data-sec="flix" id="gAdmFlix"></div><div data-sec="flix" id="gAdmFlixFila"></div>
+      <div data-sec="rol" id="gAdmRol"></div><div data-sec="rol" id="gAdmRolInfo"></div>
+      <div id="capaCtl" data-sec="capa" class="card adm-box" hidden>
         <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="lbl" style="margin:0">JOGO DA CAPA</span></div>
         <div class="pnrow lives" id="capaTabs"><button class="lv-capa on" data-aba="jogo">JOGO</button><button class="lv-dbd" data-aba="apel">APELIDOS</button></div>
         <div id="capaJogo">
@@ -578,7 +592,6 @@ ol li.sepl{padding:14px 0 6px}
           <div id="apLista"></div>
         </div>
       </div>
-    </div>
     </div>
   </div>
 
@@ -890,7 +903,7 @@ function renderGeral() {
 
   // ---- AGORA NA LIVE ----
   const atual = noAr ? d.atual : null;
-  const admOn = ADMIN && !!senha;
+  const admOn = false;
   const admAtual = atual && admOn ? `<div class="g-adm">${botoes(atual, true)}${topoBtn()}</div>` : '';
   const agoraC = noAr
     ? (atual
@@ -1201,22 +1214,49 @@ document.addEventListener('click', async e => {
   if (ok) { $('cfChance').value = ''; $('cfMax').value = ''; cfMostrar(); }
 });
 
+/* listas do painel: refeitas a cada busca (não têm campo de digitar) */
+const sisHtml = {};
+function sisPoe(id, h) { if (sisHtml[id] !== h) { sisHtml[id] = h; $(id).innerHTML = h; } }
+const sisCx = (tit, extra, corpo) => `<section class="sc adm-box"><div class="adm-h"><span class="sc-t">${tit}</span><small>${extra}</small></div>${corpo}</section>`;
+const sisLinha = (n, nome, sub, acoes) => `<div class="sis-li"><i>${n}</i><div><b>${nome}</b><small>${sub}</small></div><span>${acoes || ''}</span></div>`;
+const sisVazio = t => `<div class="sis-vazio">${t}</div>`;
+function sisListas(ativoK) {
+  const noAr = !!ativoK && onlineAba(ativoK), d = noAr ? dados[ativoK].data : {};
+  const fila = Array.isArray(d.fila) ? d.fila : [];
+  let h = d.atual ? sisLinha('▶', esc(d.atual.escolha) + tags(d.atual), 'agora · ' + esc(d.atual.quem), botoes(d.atual, true) + topoBtn()) : '';
+  h += fila.map((p, i) => sisLinha(i + 1, esc(p.escolha) + tags(p), esc(p.quem), botoes(p) + posBtns(i))).join('');
+  h += (d.recusados || []).map(p => sisLinha('✕', `<s>${esc(p.escolha)}</s>`, 'recusado · ' + esc(p.quem))).join('');
+  h += (d.feitos || []).map(p => sisLinha('✔', esc(p.escolha) + (p.build ? '<span class="tag">BUILD</span>' : ''), 'feito · ' + esc(p.quem))).join('');
+  sisPoe('gAdmFila', sisCx(noAr ? 'Fila · ' + NOMES[ativoK] : 'Fila', fila.length + ' na fila', h || sisVazio(noAr ? 'Ninguém na fila.' : 'Sem live no ar.')));
+  const fx = onlineAba('flix') ? dados.flix.data : {}, filmes = Array.isArray(fx.fila) ? fx.fila : [];
+  sisPoe('gAdmFlixFila', sisCx('Pedidos de filme', fx.filme ? 'semana: ' + esc(fx.filme.titulo) : 'sem filme da semana',
+    filmes.map((p, i) => sisLinha(i + 1, esc(p.escolha), esc(p.quem), botoes(p) + posBtns(i, true))).join('') || sisVazio('Nenhum pedido.')));
+  const rd = onlineAba('roleta') ? dados.roleta.data : null, giros = rd && Array.isArray(rd.fila) ? rd.fila : [];
+  sisPoe('gAdmRolInfo', sisCx('Giros na fila', giros.length, (rd && (rd.desafios || []).map(x => sisLinha(x.cumprido ? '✔' : '⏱', esc(x.nome), 'desafio' + (x.quem ? ' · ' + esc(x.quem) : ''))).join('') || '')
+    + (giros.map((p, i) => sisLinha(i + 1, 'Giro', esc(p.quem))).join('') || sisVazio(rd ? 'Nenhum giro.' : 'Roleta offline.'))));
+  $('sisLive').textContent = noAr ? '● ' + NOMES[ativoK] + ' no ar' : livreAtual() ? '● ' + livreAtual() + ' no ar' : '○ live offline';
+  $('sisLive').className = noAr || livreAtual() ? 'on' : '';
+}
+function sisModo() { document.body.classList.toggle('sis', !$('gAdm').hidden && !$('gAdm').classList.contains('min')); }
+
 function adminGeral() {
   const box = $('gAdm');
   const on = ADMIN && !!senha;
   box.hidden = !on;
   $('capaCtl').hidden = !on;
-  if (!on) { $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = `<section class="sc pnl adm-box"><div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">CASSINO</span><span class="g-msg" id="casMsg"></span></div><div class="lbl">DAR BIGOCOINS</div><div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"><button type="button" id="dmConf">VER SALDO</button><button type="button" class="pri gb" id="dmDar">DAR</button></div><div class="lbl">MOEDAS EXTRAS NO JARRO</div><div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div><div class="lbl">SORTE E APOSTA · <span id="cfAgora">carregando…</span></div><div class="pnrow"><input id="cfChance" style="min-width:210px" type="number" min="0" max="60" step="1" placeholder="chance de vitória (%)"><input id="cfMax" style="min-width:250px" type="number" min="0" step="50" placeholder="aposta máxima (0 = sem limite)"><button type="button" class="pri gb" id="cfAplicar">APLICAR</button><button type="button" id="cfPadrao">VOLTAR AO PADRÃO</button></div></section>`; cfMostrar();
+  if (!on) { document.body.classList.remove('sis'); $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = `<section class="sc pnl adm-box"><div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">CASSINO</span><span class="g-msg" id="casMsg"></span></div><div class="lbl">DAR BIGOCOINS</div><div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"><button type="button" id="dmConf">VER SALDO</button><button type="button" class="pri gb" id="dmDar">DAR</button></div><div class="lbl">MOEDAS EXTRAS NO JARRO</div><div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div><div class="lbl">SORTE E APOSTA · <span id="cfAgora">carregando…</span></div><div class="pnrow"><input id="cfChance" style="min-width:210px" type="number" min="0" max="60" step="1" placeholder="chance de vitória (%)"><input id="cfMax" style="min-width:250px" type="number" min="0" step="50" placeholder="aposta máxima (0 = sem limite)"><button type="button" class="pri gb" id="cfAplicar">APLICAR</button><button type="button" id="cfPadrao">VOLTAR AO PADRÃO</button></div></section>`; cfMostrar();
   const ativoK = JOGOS.find(k => dados[k]?.data?.ativo === true);
   const aberta = (dados[ativoK || 'dbd']?.data || {}).aberta !== false;
   const livreOn = !ativoK && !!livreAtual();
+  sisListas(ativoK);
+  sisModo();
   const key = (ativoK || '-') + aberta + livreOn;
   if (key === gAdmKey) return;   // não refaz a cada 2 s, senão apaga o que você está digitando
   gAdmKey = key;
   const b = (txt, cmd, pri) => `<button data-cmd="${esc(cmd)}"${pri ? ' class="pri"' : ''}>${txt}</button>`;
   const lv = (txt, cmd, cls, k) => `<button class="${cls}${ativoK === k ? ' on' : ''}" data-cmd="${cmd}">${txt}</button>`;
   $('gAdmMain').innerHTML = `<section class="sc pnl adm-box">
-    <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">COMANDO ADMIN</span><span class="g-msg" id="pnMsg"></span></div>
+    <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">Jogo e fila</span><span class="g-msg" id="pnMsg"></span></div>
     <div class="pnrow lives">${lv('LIVE: DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('LIVE: OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('LIVE: DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}${lv('LIVE: GTA V', '!ctagta', 'lv-gta', 'gta')}<button class="lv-limpar" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
     <div class="pnrow lives"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">LIVE: JOGO LIVRE (SEM FILA)</button></div>
     <div class="lbl">FILA DA LIVE${ativoK ? ' · ' + NOMES[ativoK].toUpperCase() : ''}</div>
@@ -1554,13 +1594,22 @@ async function capaEstado() {
 }
 setInterval(capaEstado, 1000);
 
+$('gAdm').dataset.p = 'live';
+document.querySelector('.sis-lat').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'sisSite') return $('admTog').click();
+  if (b.id === 'sisConta') return abrirPopup();
+  $('gAdm').dataset.p = b.dataset.p; $('sisTit').textContent = b.textContent;
+  document.querySelectorAll('.sis-lat [data-p]').forEach(x => x.classList.toggle('on', x === b));
+});
 try { if (localStorage.getItem('trkAdmMin') === '1') $('gAdm').classList.add('min'); } catch (e) {}
 $('admTog').addEventListener('click', () => {
   const m = $('gAdm').classList.toggle('min');
-  $('admTog').querySelector('span').textContent = m ? 'PAINEL ADMIN · ABRIR' : 'PAINEL ADMIN';
+  sisModo();
+  $('admTog').querySelector('span').textContent = m ? 'ABRIR PAINEL' : 'PAINEL ADMIN';
   try { localStorage.setItem('trkAdmMin', m ? '1' : '0'); } catch (e) {}
 });
-if ($('gAdm').classList.contains('min')) $('admTog').querySelector('span').textContent = 'PAINEL ADMIN · ABRIR';
+if ($('gAdm').classList.contains('min')) $('admTog').querySelector('span').textContent = 'ABRIR PAINEL';
 document.addEventListener('visibilitychange', ciclo);
 admUI();
 ciclo();
