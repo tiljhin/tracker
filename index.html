@@ -6,7 +6,7 @@
 <title>Tracker · TIL JHIN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   /* paleta da Bíblia Visual: carvão, placa, brasa escura, ouro antigo, creme, lava (uma cor só em todas as abas) */
@@ -549,23 +549,24 @@ ol li.sepl{padding:14px 0 6px}
     <button id="admTog" class="adm-tog" type="button" title="Recolher / abrir o painel admin"><i>▲</i><span>PAINEL ADMIN</span></button>
     <aside class="sis-lat">
       <img src="logo.webp" alt="TIL JHIN">
-      <button type="button" data-p="live" class="on">Comando da live</button>
-      <button type="button" data-p="cas">Cassino</button>
-      <button type="button" data-p="flix">BigoFlix</button>
-      <button type="button" data-p="rol">Roleta</button>
-      <button type="button" data-p="capa">Jogo da Capa</button>
+      <button type="button" data-p="live" data-tit="Comando da live" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span>Live</span></button>
+      <button type="button" data-p="cas" data-tit="Cassino"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8h6l-4 9"/></svg><span>Cassino</span></button>
+      <button type="button" data-p="flix" data-tit="BigoFlix"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5l2 5M14 5l2 5"/></svg><span>BigoFlix</span></button>
+      <button type="button" data-p="rol" data-tit="Roleta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg><span>Roleta</span></button>
+      <button type="button" data-p="capa" data-tit="Jogo da Capa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg><span>Capa</span></button>
       <span class="sis-fim"></span>
-      <button type="button" id="sisSite">Ver o site</button>
-      <button type="button" id="sisConta">Tema e sair</button>
+      <button type="button" id="sisSite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Ver site</span></button>
+      <button type="button" id="sisConta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Conta</span></button>
     </aside>
     <div class="sis-top"><h1 id="sisTit">Comando da live</h1><span id="sisMsg"></span><span id="sisLive"></span></div>
+    <div id="sisKpis"></div>
     <div id="gAdmBody" class="adm-grid">
       <div data-sec="live" id="gAdmMain"></div><div data-sec="live" id="gAdmFila"></div>
-      <div data-sec="cas" id="gAdmCas"></div>
+      <div data-sec="cas" id="gAdmCas"></div><div data-sec="cas" id="gAdmCasInfo"></div>
       <div data-sec="flix" id="gAdmFlix"></div><div data-sec="flix" id="gAdmFlixFila"></div>
       <div data-sec="rol" id="gAdmRol"></div><div data-sec="rol" id="gAdmRolInfo"></div>
       <div id="capaCtl" data-sec="capa" class="card adm-box" hidden>
-        <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="lbl" style="margin:0">JOGO DA CAPA</span></div>
+        <div class="adm-h"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="sc-t">Controle do jogo</span></div>
         <div class="pnrow lives" id="capaTabs"><button class="lv-capa on" data-aba="jogo">JOGO</button><button class="lv-dbd" data-aba="apel">APELIDOS</button></div>
         <div id="capaJogo">
         <div class="capaVez" id="capaVez" hidden><img id="capaImg" alt=""><div><div class="nm" id="capaNome"></div><small id="capaInfo"></small></div></div>
@@ -592,6 +593,7 @@ ol li.sepl{padding:14px 0 6px}
           <div id="apLista"></div>
         </div>
       </div>
+      <div data-sec="capa" id="gAdmCapaInfo"></div>
     </div>
   </div>
 
@@ -1012,10 +1014,10 @@ function renderGeral() {
   const itensDia = dia ? ativ2.filter(doDia) : [];
   const partDia = dia ? partidas(capa2.filter(doDia)) : [];
   const listaDia = dia
-    ? `<div class="dia-t"><span class="tg o">O QUE ROLOU EM ${pad(dia)}/${pad(vis.m + 1)}</span></div><div class="rolagem"><ol>`
-      + itensDia.map(l => { const t = new Date(l.feito_em); return `<li><span class="n">✔</span><div class="nm">${esc(l.escolha)}${tags(l)}<span class="tag-j">${NOMEJ[l.aba] || ''}</span><small>${esc(l.quem)} · ${pad(t.getHours())}:${pad(t.getMinutes())}</small></div></li>`; }).join('')
-      + partDia.map(r => { const t = new Date(r[0].feito_em); return `<li class="capapart"><div class="capaHist">${r.map(capaTile).join('')}</div><small>${pad(t.getHours())}:${pad(t.getMinutes())} · capa · ${r.length} ${r.length === 1 ? 'rodada' : 'rodadas'}</small></li>`; }).join('')
-      + `</ol></div>`
+    ? `<div class="dia-t"><span class="tg o">O QUE ROLOU EM ${pad(dia)}/${pad(vis.m + 1)}</span></div><div><ol>`
+      + itensDia.slice(0, maisDia === dia ? 999 : 5).map(l => { const t = new Date(l.feito_em); return `<li><span class="n">✔</span><div class="nm">${esc(l.escolha)}${tags(l)}<span class="tag-j">${NOMEJ[l.aba] || ''}</span><small>${esc(l.quem)} · ${pad(t.getHours())}:${pad(t.getMinutes())}</small></div></li>`; }).join('')
+      + partDia.slice(0, maisDia === dia ? 999 : 1).map(r => { const t = new Date(r[0].feito_em); return `<li class="capapart"><div class="capaHist">${r.map(capaTile).join('')}</div><small>${pad(t.getHours())}:${pad(t.getMinutes())} · capa · ${r.length} ${r.length === 1 ? 'rodada' : 'rodadas'}</small></li>`; }).join('')
+      + `</ol>${maisDia === dia || (itensDia.length <= 5 && partDia.length <= 1) ? (maisDia === dia ? '<button type="button" class="vermais" data-mais="0">Mostrar menos</button>' : '') : `<button type="button" class="vermais" data-mais="${dia}">Ver tudo do dia (${itensDia.length + partDia.length})</button>`}</div>`
     : vazio(carregandoV ? 'Carregando o histórico…' : 'Nada registrado neste mês.');
   const cAtiv = sc('s12', 'cal', `ATIVIDADE · ${MESES[vis.m].toUpperCase()} ${vis.y}`, '',
     `<div class="ativ-in"><div><div class="heat">${heat}</div><div class="heat-leg">MENOS <i></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> MAIS<span style="margin-left:auto">${fmtN(ativ2.length)} no mês</span></div></div><div>${listaDia}</div></div>`,
@@ -1043,10 +1045,12 @@ function renderGeral() {
     + faixa('jogos', 'Brinque com a live', 'Tudo pelo chat ou pelo Pix', `<div class="jogos">${cCass}${cRol}${cCapa}</div>`)
     + faixa('ativ', 'O que já rolou', `${fmtN(feitos.length)} pedidos atendidos em ${MESES[cal.m]}`, cAtiv)
     + faixa('como', '', '', cComo);   // ordem: destaque do mês → números → ao vivo → extras → histórico → como participar
+  sisResumo = { capaTop, ctop, hall, feitos: feitos.length, partidas: partidas(capaL).length };
   if (html !== geralHtml) { geralHtml = html; el.innerHTML = html; contadores(el); }
 }
 
 let filaSel = null;
+let maisDia = 0;   // dia do histórico aberto por inteiro
 const PREMIO_ANO = '';   // escreva aqui o prêmio do ranking anual e ele aparece no card
 const PESO = { ped: 5, sub: 5, giro: 3, capa: 2, cass: 1 };   // pontos do ranking do mês (dá pra mexer aqui)
 document.addEventListener('click', e => {
@@ -1054,6 +1058,8 @@ document.addEventListener('click', e => {
   if (go) { if (location.hash === '#oscar') document.querySelector('.abas [data-ir="geral"]').click(); $('sec-' + go.dataset.go)?.scrollIntoView({ behavior: 'smooth' }); return; }
   const c = e.target.closest('#geral [data-sel]');
   if (c) { filaSel = c.dataset.sel; renderGeral(); return; }
+  const vm = e.target.closest('#geral [data-mais]');
+  if (vm) { maisDia = +vm.dataset.mais; renderGeral(); if (!maisDia) $('sec-ativ').scrollIntoView(); return; }
   const dd = e.target.closest('#geral [data-dia]');
   if (dd) { vis.dia = parseInt(dd.dataset.dia, 10); renderGeral(); return; }
   const mn = e.target.closest('#geral [data-mes]');
@@ -1081,6 +1087,7 @@ function render() {
   $('pill').hidden = true;
   adminGeral();
   renderGeral();
+  if (document.body.classList.contains('sis')) sisListas(sisAtivo);
   if (!hashIdo && $('geral').children.length) { hashIdo = true; setTimeout(irHash, 900); }
 }
 
@@ -1197,6 +1204,7 @@ async function cfMostrar() {
     const c = await r.json(), el = document.getElementById('cfAgora');
     if (!el) return;
     const ch = c.chance ?? CF_PADRAO.chance, mx = c.maximo ?? CF_PADRAO.maximo;
+    cfAtual = { chance: ch, maximo: mx };
     el.textContent = `AGORA: ${ch}% DE VITÓRIA · APOSTA MÁX. ${mx ? fmtN(mx) : 'SEM LIMITE'}${c.chance == null && c.maximo == null ? ' (PADRÃO)' : ''}`;
   } catch (e) { const el = document.getElementById('cfAgora'); if (el) el.textContent = 'sem conexão'; }
 }
@@ -1226,27 +1234,46 @@ document.addEventListener('click', async e => {
 });
 
 /* listas do painel: refeitas a cada busca (não têm campo de digitar) */
+const SIS_IC = {live:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>',cas:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8h6l-4 9"/></svg>',flix:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5l2 5M14 5l2 5"/></svg>',rol:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg>',capa:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg>',site:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',conta:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',lista:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',moeda:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'};
+const sisPn = (ico, tit, extra, corpo) => `<section class="sc pnl adm-box"><div class="adm-h"><span class="pi">${SIS_IC[ico]}</span><span class="sc-t">${tit}</span>${extra}</div>${corpo}</section>`;
+let sisResumo = {}, sisAtivo = '', cfAtual = null;
 const sisHtml = {};
 function sisPoe(id, h) { if (sisHtml[id] !== h) { sisHtml[id] = h; $(id).innerHTML = h; } }
-const sisCx = (tit, extra, corpo) => `<section class="sc adm-box"><div class="adm-h"><span class="sc-t">${tit}</span><small>${extra}</small></div>${corpo}</section>`;
+const sisCx = (tit, extra, corpo, ico) => `<section class="sc adm-box"><div class="adm-h"><span class="pi">${SIS_IC[ico || 'lista']}</span><span class="sc-t">${tit}</span><small>${extra}</small></div>${corpo}</section>`;
 const sisLinha = (n, nome, sub, acoes) => `<div class="sis-li"><i>${n}</i><div><b>${nome}</b><small>${sub}</small></div><span>${acoes || ''}</span></div>`;
 const sisVazio = t => `<div class="sis-vazio">${t}</div>`;
 function sisListas(ativoK) {
+  sisAtivo = ativoK;
   const noAr = !!ativoK && onlineAba(ativoK), d = noAr ? dados[ativoK].data : {};
   const fila = Array.isArray(d.fila) ? d.fila : [];
   let h = d.atual ? sisLinha('▶', esc(d.atual.escolha) + tags(d.atual), 'agora · ' + esc(d.atual.quem), botoes(d.atual, true) + topoBtn()) : '';
   h += fila.map((p, i) => sisLinha(i + 1, esc(p.escolha) + tags(p), esc(p.quem), botoes(p) + posBtns(i))).join('');
   h += (d.recusados || []).map(p => sisLinha('✕', `<s>${esc(p.escolha)}</s>`, 'recusado · ' + esc(p.quem))).join('');
   h += (d.feitos || []).map(p => sisLinha('✔', esc(p.escolha) + (p.build ? '<span class="tag">BUILD</span>' : ''), 'feito · ' + esc(p.quem))).join('');
-  sisPoe('gAdmFila', sisCx(noAr ? 'Fila · ' + NOMES[ativoK] : 'Fila', fila.length + ' na fila', h || sisVazio(noAr ? 'Ninguém na fila.' : 'Sem live no ar.')));
+  sisPoe('gAdmFila', sisCx(noAr ? 'Fila · ' + NOMES[ativoK] : 'Fila', fila.length + ' na fila', h || sisVazio(noAr ? 'Ninguém na fila.' : 'Sem live no ar. A fila aparece aqui quando o HUD ligar.')));
   const fx = onlineAba('flix') ? dados.flix.data : {}, filmes = Array.isArray(fx.fila) ? fx.fila : [];
-  sisPoe('gAdmFlixFila', sisCx('Pedidos de filme', fx.filme ? 'semana: ' + esc(fx.filme.titulo) : 'sem filme da semana',
-    filmes.map((p, i) => sisLinha(i + 1, esc(p.escolha), esc(p.quem), botoes(p) + posBtns(i, true))).join('') || sisVazio('Nenhum pedido.')));
-  const rd = onlineAba('roleta') ? dados.roleta.data : null, giros = rd && Array.isArray(rd.fila) ? rd.fila : [];
-  sisPoe('gAdmRolInfo', sisCx('Giros na fila', giros.length, (rd && (rd.desafios || []).map(x => sisLinha(x.cumprido ? '✔' : '⏱', esc(x.nome), 'desafio' + (x.quem ? ' · ' + esc(x.quem) : ''))).join('') || '')
-    + (giros.map((p, i) => sisLinha(i + 1, 'Giro', esc(p.quem))).join('') || sisVazio(rd ? 'Nenhum giro.' : 'Roleta offline.'))));
-  $('sisLive').textContent = noAr ? '● ' + NOMES[ativoK] + ' no ar' : livreAtual() ? '● ' + livreAtual() + ' no ar' : '○ live offline';
-  $('sisLive').className = noAr || livreAtual() ? 'on' : '';
+  sisPoe('gAdmFlixFila', sisCx('Pedidos de filme', filmes.length + ' na fila',
+    filmes.map((p, i) => sisLinha(i + 1, esc(p.escolha), esc(p.quem), botoes(p) + posBtns(i, true))).join('') || sisVazio('Nenhum pedido.'), 'flix'));
+  const rd = onlineAba('roleta') ? dados.roleta.data : null, giros = rd && Array.isArray(rd.fila) ? rd.fila : [], des = rd && rd.desafios || [];
+  sisPoe('gAdmRolInfo', sisCx('Giros na fila', giros.length, giros.map((p, i) => sisLinha(i + 1, 'Giro', esc(p.quem))).join('') || sisVazio(rd ? 'Nenhum giro.' : 'Roleta offline.'), 'rol')
+    + sisCx('Desafios', des.length, des.map(x => sisLinha(x.cumprido ? '✔' : '⏱', esc(x.nome), (x.cumprido ? 'cumprido' : 'valendo') + (x.quem ? ' · ' + esc(x.quem) : ''))).join('') || sisVazio('Nenhum desafio.')));
+  const R = sisResumo, cd = dados.cassino?.data || {}, ctop = R.ctop || [], hall = R.hall || [], capaTop = R.capaTop || [];
+  sisPoe('gAdmCasInfo', sisCx('Líderes do mês', esc(cd.mesNome || ''), ctop.slice(0, 5).map((p, i) => sisLinha(i + 1, esc(p.nome), plural(p.giros, 'giro', 'giros') + ' · ' + plural(p.vitorias, 'vitória', 'vitórias'), `<b class="val">+${fmtN(p.liquido)}</b>`)).join('') || sisVazio('Ninguém no lucro ainda.'), 'cas')
+    + sisCx('Hall dos jackpots', hall.length, hall.slice(0, 5).map(x => sisLinha('7', esc(x.n), haQuanto(x.em), `<b class="val">+${fmtN(x.v)}</b>`)).join('') || sisVazio('Nenhum jackpot ainda.'), 'moeda'));
+  sisPoe('gAdmCapaInfo', sisCx('Ranking do mês', capaTop.length + ' no ranking', capaTop.map((p, i) => sisLinha(i + 1, esc(p.n), plural(p.w, 'acerto', 'acertos'), `<b class="val">${fmtN(p.p)}</b>`)).join('') || sisVazio('Ninguém pontuou ainda.'), 'capa'));
+  const jogo = noAr ? NOMES[ativoK] : livreAtual();
+  const k = (rot, val, sub, cor) => `<div class="kpi" style="--k:${cor || '#d98e55'}"><small>${rot}</small><b>${val}</b><span>${sub}</span></div>`;
+  const pg = $('gAdm').dataset.p || 'live';
+  const kpis = {
+    live: [k('No ar', jogo ? esc(jogo) : 'Offline', jogo ? 'live ligada' : 'sem jogo ligado', jogo ? '#7fb08d' : '#6d7580'), k('Na fila', fila.length, d.aberta === false ? 'fila fechada' : 'pedidos esperando'), k('Atendidos no mês', fmtN(R.feitos || 0), 'pedidos feitos', '#7fa7c9'), k('Giros da roleta', giros.length, 'na fila', '#a98bd6')],
+    cas: [k('Jarro', cd.jarro !== undefined ? fmtN(cd.jarro) : '—', 'BIGOCOINS', '#cfae78'), k('Chance de vitória', cfAtual ? cfAtual.chance + '%' : '—', 'vale em ~10 s', '#7fb08d'), k('Aposta máxima', cfAtual ? (cfAtual.maximo ? fmtN(cfAtual.maximo) : 'Sem limite') : '—', 'por giro', '#7fa7c9'), k('Giros no mês', fmtN(cd.giros || 0), 'no cassino', '#a98bd6')],
+    flix: [k('Filme da semana', fx.filme ? esc(fx.filme.titulo) : 'Nenhum', fx.filme ? esc(fx.filme.onde || '') : 'defina ao lado'), k('Pedidos', filmes.length, 'esperando', '#7fa7c9')],
+    rol: [k('Giros na fila', giros.length, rd ? 'prontos para girar' : 'roleta offline'), k('Desafios valendo', des.filter(x => !x.cumprido).length, des.length + ' no total', '#d9806f'), k('Jogo na roda', rd ? (NOMES[rd.jogo] || 'DBD') : '—', rd?.dobro ? 'doação em dobro' : 'doação normal', '#a98bd6')],
+    capa: [k('Líder do mês', capaTop[0] ? esc(capaTop[0].n) : '—', capaTop[0] ? fmtN(capaTop[0].p) + ' pontos' : 'sem pontos ainda', '#cfae78'), k('Partidas no mês', R.partidas || 0, 'jogadas', '#7fa7c9'), k('Jogadores', capaTop.length, 'no ranking', '#7fb08d')]
+  };
+  sisPoe('sisKpis', kpis[pg].join(''));
+  $('sisLive').textContent = jogo ? '● ' + jogo + ' no ar' : '○ live offline';
+  $('sisLive').className = jogo ? 'on' : '';
 }
 function sisModo() { document.body.classList.toggle('sis', !$('gAdm').hidden && !$('gAdm').classList.contains('min')); }
 
@@ -1255,7 +1282,9 @@ function adminGeral() {
   const on = ADMIN && !!senha;
   box.hidden = !on;
   $('capaCtl').hidden = !on;
-  if (!on) { document.body.classList.remove('sis'); $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = `<section class="sc pnl adm-box"><div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">CASSINO</span><span class="g-msg" id="casMsg"></span></div><div class="lbl">DAR BIGOCOINS</div><div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"><button type="button" id="dmConf">VER SALDO</button><button type="button" class="pri gb" id="dmDar">DAR</button></div><div class="lbl">MOEDAS EXTRAS NO JARRO</div><div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div><div class="lbl">SORTE E APOSTA · <span id="cfAgora">carregando…</span></div><div class="pnrow"><input id="cfChance" style="min-width:210px" type="number" min="0" max="60" step="1" placeholder="chance de vitória (%)"><input id="cfMax" style="min-width:250px" type="number" min="0" step="50" placeholder="aposta máxima (0 = sem limite)"><button type="button" class="pri gb" id="cfAplicar">APLICAR</button><button type="button" id="cfPadrao">VOLTAR AO PADRÃO</button></div></section>`; cfMostrar();
+  if (!on) { document.body.classList.remove('sis'); $('gAdmMain').innerHTML = ''; $('gAdmFlix').innerHTML = ''; $('gAdmRol').innerHTML = ''; $('gAdmCas').innerHTML = ''; gAdmKey = ''; return; } if (!$('gAdmCas').innerHTML) $('gAdmCas').innerHTML = sisPn('moeda', 'Dar BigoCoins', '<span class="g-msg" id="casMsg"></span>', `<div class="pnrow"><input id="dmNome" placeholder="@ do Bigodinho" autocomplete="off" spellcheck="false"><input id="dmValor" type="number" placeholder="quantidade (- tira)" step="1"></div><div class="pnrow"><button type="button" class="pri gb" id="dmDar">DAR</button><button type="button" id="dmConf">VER SALDO</button></div>`)
+    + sisPn('cas', 'Moedas extras no jarro', '', `<div class="pnrow"><input id="jxValor" type="number" placeholder="quanto somar ao jarro" step="1"></div><div class="pnrow"><button type="button" class="pri gb" id="jxAdd">SOMAR AO JARRO</button></div>`)
+    + sisPn('live', 'Sorte e aposta', '', `<div class="lbl" id="cfAgora">carregando…</div><div class="pnrow"><input id="cfChance" type="number" min="0" max="60" step="1" placeholder="chance de vitória (%)"><input id="cfMax" type="number" min="0" step="50" placeholder="aposta máx. (0 = sem limite)"></div><div class="pnrow"><button type="button" class="pri gb" id="cfAplicar">APLICAR</button><button type="button" id="cfPadrao">VOLTAR AO PADRÃO</button></div>`); cfMostrar();
   const ativoK = JOGOS.find(k => dados[k]?.data?.ativo === true);
   const aberta = (dados[ativoK || 'dbd']?.data || {}).aberta !== false;
   const livreOn = !ativoK && !!livreAtual();
@@ -1266,24 +1295,16 @@ function adminGeral() {
   gAdmKey = key;
   const b = (txt, cmd, pri) => `<button data-cmd="${esc(cmd)}"${pri ? ' class="pri"' : ''}>${txt}</button>`;
   const lv = (txt, cmd, cls, k) => `<button class="${cls}${ativoK === k ? ' on' : ''}" data-cmd="${cmd}">${txt}</button>`;
-  $('gAdmMain').innerHTML = `<section class="sc pnl adm-box">
-    <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">Jogo e fila</span><span class="g-msg" id="pnMsg"></span></div>
-    <div class="pnrow lives">${lv('LIVE: DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('LIVE: OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('LIVE: DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}${lv('LIVE: GTA V', '!ctagta', 'lv-gta', 'gta')}<button class="lv-limpar" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
-    <div class="pnrow lives"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">LIVE: JOGO LIVRE (SEM FILA)</button></div>
-    <div class="lbl">FILA DA LIVE${ativoK ? ' · ' + NOMES[ativoK].toUpperCase() : ''}</div>
-    <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}</div>
-    <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>
-  </section>`;
-  $('gAdmFlix').innerHTML = `<section class="sc pnl adm-box">
-    <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">BIGOFLIX</span></div>
-    <div class="pnrow"><input id="gfFilme" placeholder="filme da semana"><input id="gfOnde" placeholder="onde (Prime Video…)"><button class="pri gb" id="gfSet">DEFINIR FILME</button>${b('TIRAR FILME', '!filme off')}</div>
-    <div class="pnrow"><input id="gfUser" placeholder="@usuário"><input id="gfTit" placeholder="filme pedido"><button class="pri gb" id="gfAdd">ADICIONAR PEDIDO</button><button data-cmd="!limparfilmes" data-conf="Zerar a fila de filmes, os feitos e os recusados?">LIMPAR FILMES</button></div>
-  </section>`;
-  if (!$('gAdmRol').innerHTML) $('gAdmRol').innerHTML = `<section class="sc adm-box">
-    <div class="adm-h"><span class="adm-tag">ADMIN</span><span class="sc-t">ROLETA</span></div>
-    <div class="rolbtns"><button data-rol="girar">▶ GIRAR PRÓXIMO</button><button data-rol="desafio">⏱ DESAFIO</button><button data-rol="limpar">LIMPAR FILA</button></div>
-    <div class="rol-msg" id="rolMsg"></div>
-  </section>`;
+  $('gAdmMain').innerHTML = sisPn('live', 'Jogo da live', '', `
+    <div class="pnrow lives">${lv('DBD', '!ctadbd', 'lv-dbd', 'dbd')}${lv('OVERWATCH', '!ctaover', 'lv-over', 'over')}${lv('DEADLOCK', '!ctadeadlock', 'lv-dead', 'deadlock')}${lv('GTA V', '!ctagta', 'lv-gta', 'gta')}</div>
+    <div class="pnrow"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">JOGO LIVRE (SEM FILA)</button></div>`)
+    + sisPn('lista', 'Controle da fila', '<span class="g-msg" id="pnMsg"></span>', `
+    <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}<button class="perigo" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
+    <div class="lbl">ADICIONAR NA MÃO</div>
+    <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>`);
+  $('gAdmFlix').innerHTML = sisPn('flix', 'Filme da semana', '<span class="g-msg"></span>', `<div class="pnrow"><input id="gfFilme" placeholder="filme da semana"><input id="gfOnde" placeholder="onde (Prime Video…)"></div><div class="pnrow"><button class="pri gb" id="gfSet">DEFINIR FILME</button>${b('TIRAR FILME', '!filme off')}</div>`)
+    + sisPn('lista', 'Adicionar pedido', '', `<div class="pnrow"><input id="gfUser" placeholder="@usuário"><input id="gfTit" placeholder="filme pedido"></div><div class="pnrow"><button class="pri gb" id="gfAdd">ADICIONAR PEDIDO</button><button class="perigo" data-cmd="!limparfilmes" data-conf="Zerar a fila de filmes, os feitos e os recusados?">LIMPAR FILMES</button></div>`);
+  if (!$('gAdmRol').innerHTML) $('gAdmRol').innerHTML = sisPn('rol', 'Controle da roleta', '', `<div class="rolbtns"><button class="pri" data-rol="girar">▶ GIRAR PRÓXIMO</button><button data-rol="desafio">⏱ DESAFIO</button><button class="perigo" data-rol="limpar">LIMPAR FILA</button></div><div class="rol-msg" id="rolMsg"></div>`);
 }
 
 
@@ -1610,7 +1631,7 @@ document.querySelector('.sis-lat').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'sisSite') return $('admTog').click();
   if (b.id === 'sisConta') return abrirPopup();
-  $('gAdm').dataset.p = b.dataset.p; $('sisTit').textContent = b.textContent;
+  $('gAdm').dataset.p = b.dataset.p; $('sisTit').textContent = b.dataset.tit; sisListas(sisAtivo);
   document.querySelectorAll('.sis-lat [data-p]').forEach(x => x.classList.toggle('on', x === b));
 });
 try { if (localStorage.getItem('trkAdmMin') === '1') $('gAdm').classList.add('min'); } catch (e) {}

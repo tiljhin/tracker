@@ -1,5 +1,5 @@
 /* PÁGINA PÚBLICA com cara de site (27/12/2026). Vem depois do estilo base: só muda o público; o admin segue igual. */
-.wrap.wide{max-width:1200px;padding:12px 24px 24px}
+.wrap.wide{max-width:1560px;padding:12px 32px 24px}
 header{margin-bottom:0;text-align:center}
 .topo{display:flex;align-items:center;gap:22px;padding:6px 0}
 .topo .logo{width:150px;margin:0 auto 0 0;animation:none}
@@ -114,3 +114,27 @@ footer{margin-top:18px}
 @media(max-width:620px){.f-ativ .capaHist .tile,.f-ativ .capaHist .tile img{width:70px;flex-basis:70px}.f-ativ .capaHist .tile img{height:105px}}
 .jogos .g-sub{margin-bottom:12px}
 .atual-adm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:12px;color:var(--mut);font-size:14px}.atual-adm b{color:var(--cl)}.atual-adm .g-adm{margin:0}.atual-adm .adm{margin:0}
+
+/* FAIXAS de ponta a ponta: cada seção tem seu fundo e uma linha dourada separando (27/12/2026) */
+.hero2{padding:34px 0 48px}
+.faixa{position:relative;isolation:isolate;padding:60px 0 56px;scroll-margin-top:0}
+.faixa::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;background:#0c060466;pointer-events:none}
+.f-fila::before,.f-flix::before,.f-ativ::before{background:linear-gradient(#2a1108e6,#1a0a05e6)}
+.faixa::after{content:'◆';position:absolute;top:-9px;left:50%;width:min(100vw,900px);transform:translateX(-50%);text-align:center;font-size:12px;line-height:18px;color:var(--ouro);background:linear-gradient(90deg,transparent,#e3a05988 42%,transparent 47%,transparent 53%,#e3a05988 58%,transparent) center/100% 1px no-repeat;pointer-events:none}
+.ft{font-size:36px}.fs{margin-bottom:26px}
+.f-flix{margin-top:0;padding:52px 0;border-radius:0;background:none;align-items:center;max-width:1100px;margin-inline:auto}
+.jogos{gap:22px;align-items:stretch}
+.jogos .sc{background:linear-gradient(#1c0c07,#110705);border:1px solid #3d1f11;border-radius:24px;padding:24px 22px}
+.jogos .capaHist{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;justify-items:center}
+.jogos .capaHist .tile,.jogos .capaHist .tile img{width:100%;max-width:84px;flex-basis:auto}.jogos .capaHist .tile img{height:auto;aspect-ratio:2/3;object-fit:cover}
+.f-ativ .ativ-in{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;max-width:1200px;margin:0 auto}
+.f-ativ .ativ-in>div:first-child{position:sticky;top:20px;align-self:start}
+.vermais{display:block;margin:16px auto 0;background:#2a1409;border:1px solid #5a3018;border-radius:99px;color:var(--cl);font:700 13px Montserrat,sans-serif;padding:11px 22px;cursor:pointer}
+.vermais:hover{border-color:var(--ouro)}
+.f-como .sc{background:linear-gradient(#1c0c07,#110705)}
+.f-como{padding-top:52px;padding-bottom:20px}
+/* logado, fora do painel: um botão só no canto */
+body:not(.sis) .adm-badge.on{display:none}
+body:not(.sis) #admTog{position:fixed;right:18px;bottom:18px;z-index:60;margin:0;border-radius:99px;padding:12px 20px;box-shadow:0 8px 24px #0009}
+body:not(.sis) #gAdm{margin:0}
+@media(max-width:860px){.f-ativ .ativ-in{grid-template-columns:1fr;gap:24px}.f-ativ .ativ-in>div:first-child{position:static}.faixa{padding:42px 0 38px}.ft{font-size:26px}}
