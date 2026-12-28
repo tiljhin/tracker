@@ -1305,7 +1305,8 @@ function adminGeral() {
   const livreOn = !ativoK && !!livreAtual();
   sisListas(ativoK);
   sisModo();
-  const key = (ativoK || '-') + aberta + livreOn;
+  const vitrola = (dados.dbd?.data || {}).vitrola !== false;
+  const key = (ativoK || '-') + aberta + livreOn + vitrola;
   if (key === gAdmKey) return;   // não refaz a cada 2 s, senão apaga o que você está digitando
   gAdmKey = key;
   const b = (txt, cmd, pri) => `<button data-cmd="${esc(cmd)}"${pri ? ' class="pri"' : ''}>${txt}</button>`;
@@ -1315,6 +1316,8 @@ function adminGeral() {
     <div class="pnrow"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">JOGO LIVRE (SEM FILA)</button></div>`)
     + sisPn('lista', 'Controle da fila', '<span class="g-msg" id="pnMsg"></span>', `
     <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}<button class="perigo" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
+    <div class="lbl">TOCA-DISCOS NA LIVE</div>
+    <div class="pnrow">${b('SÓ O VINIL', '!hud vinil', !vitrola)}${b('COM VITROLA', '!hud vitrola', vitrola)}</div>
     <div class="lbl">ADICIONAR NA MÃO</div>
     <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>`);
   $('gAdmFlix').innerHTML = sisPn('flix', 'Filme da semana', '<span class="g-msg"></span>', `<div class="pnrow"><input id="gfFilme" placeholder="filme da semana"><input id="gfOnde" placeholder="onde (Prime Video…)"></div><div class="pnrow"><button class="pri gb" id="gfSet">DEFINIR FILME</button>${b('TIRAR FILME', '!filme off')}</div>`)
