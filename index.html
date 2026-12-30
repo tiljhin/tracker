@@ -397,6 +397,10 @@ body:has(#gAdm:not([hidden])) header{margin-bottom:0}
 .adm-box .pnrow.lives{display:grid}
 .adm-box > :last-child,.adm-box .pnrow:last-child,.adm-box .capabtns:last-of-type{margin-bottom:0}
 .adm-box .lbl{margin:14px 0 8px}
+.tm-li{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tm-li span{flex:1}
+.tm-li b{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.tm-li button{min-width:44px}
 .adm-box .adm-h + .lbl,.adm-box .adm-h + .pnrow{margin-top:0}
 .adm-box .adm-h{margin-bottom:12px}
 .adm-box button,.adm-box .pnrow input:not([type=checkbox]),.adm-box .capabtns input{box-sizing:border-box;height:40px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 Montserrat,sans-serif;letter-spacing:1px;border-radius:8px;white-space:nowrap}
@@ -1248,6 +1252,36 @@ document.addEventListener('click', async e => {
   if (ok) { $('cfChance').value = ''; $('cfMax').value = ''; cfMostrar(); }
 });
 
+/* tamanho (%) do que aparece na live: os widgets leem isto a cada 5 s */
+const TAM_ITENS = [['meta', 'Paçoca e metas', 60, 100], ['vinil', 'Vinil e plaquinha', 70, 150], ['roleta', 'Etiqueta !roleta', 60, 140], ['cassino', 'Etiqueta !cassino', 60, 140]];
+let tamAtual = {};
+function tmPintar() { TAM_ITENS.forEach(([id]) => { const el = document.getElementById('tm-' + id); if (el) el.textContent = (tamAtual[id] || 100) + '%'; }); }
+async function tmMostrar() {
+  tmPintar();
+  if (DEMO) return;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/tamanhos_get`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+    if (r.ok) { tamAtual = (await r.json()) || {}; tmPintar(); }
+  } catch (e) {}
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-tam]');
+  if (!b) return;
+  if (!senha) return abrirPopup();
+  const id = b.dataset.tam, msg = t => { const m = document.getElementById('tmMsg'); if (m) m.textContent = t; };
+  let valor = null;
+  if (id === 'zerar') tamAtual = {};
+  else {
+    const [, , min, max] = TAM_ITENS.find(i => i[0] === id);
+    valor = Math.min(max, Math.max(min, (tamAtual[id] || 100) + Number(b.dataset.d)));
+    tamAtual = { ...tamAtual, [id]: valor };
+  }
+  tmPintar();
+  const ok = await rpc('tamanhos_set', { segredo: senha, p_item: id, p_valor: valor });
+  msg(ok ? '✓ muda na live em ~5 s' : '⚠ não foi: confira a senha');
+  if (!ok) tmMostrar();
+});
+
 /* listas do painel: refeitas a cada busca (não têm campo de digitar) */
 const SIS_IC = {live:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>',cas:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8h6l-4 9"/></svg>',flix:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5l2 5M14 5l2 5"/></svg>',rol:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg>',capa:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg>',site:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',conta:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',lista:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',moeda:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'};
 const sisPn = (ico, tit, extra, corpo) => `<section class="sc pnl adm-box"><div class="adm-h"><span class="pi">${SIS_IC[ico]}</span><span class="sc-t">${tit}</span>${extra}</div>${corpo}</section>`;
@@ -1305,8 +1339,7 @@ function adminGeral() {
   const livreOn = !ativoK && !!livreAtual();
   sisListas(ativoK);
   sisModo();
-  const vitrola = (dados.dbd?.data || {}).vitrola !== false;
-  const key = (ativoK || '-') + aberta + livreOn + vitrola;
+  const key = (ativoK || '-') + aberta + livreOn;
   if (key === gAdmKey) return;   // não refaz a cada 2 s, senão apaga o que você está digitando
   gAdmKey = key;
   const b = (txt, cmd, pri) => `<button data-cmd="${esc(cmd)}"${pri ? ' class="pri"' : ''}>${txt}</button>`;
@@ -1316,10 +1349,11 @@ function adminGeral() {
     <div class="pnrow"><input id="gLivreNome" placeholder="jogo livre (ex.: Elden Ring)" maxlength="40" autocomplete="off" spellcheck="false"><button class="lv-livre gb${livreOn ? ' on' : ''}" id="gLivre">JOGO LIVRE (SEM FILA)</button></div>`)
     + sisPn('lista', 'Controle da fila', '<span class="g-msg" id="pnMsg"></span>', `
     <div class="pnrow">${b('PRÓXIMO', '!prox', 1)}${b('PULAR', '!pular')}${b(aberta ? 'FECHAR FILA' : 'ABRIR FILA', aberta ? '!fila fechar' : '!fila abrir')}${b('ESCONDER HUD', '!fila esconder')}${b('MOSTRAR HUD', '!fila mostrar')}<button class="perigo" data-cmd="!limparfila" data-conf="Zerar a fila, o AGORA, os feitos e os recusados da live?">LIMPAR FILA</button></div>
-    <div class="lbl">TOCA-DISCOS NA LIVE</div>
-    <div class="pnrow">${b('SÓ O VINIL', '!hud vinil', !vitrola)}${b('COM VITROLA', '!hud vitrola', vitrola)}</div>
     <div class="lbl">ADICIONAR NA MÃO</div>
-    <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>`);
+    <div class="pnrow"><input id="gUser" placeholder="@usuário"><input id="gPick" placeholder="killer / herói"><label><input type="checkbox" id="gBuild"> build</label><button class="pri gb" id="gAdd">ADICIONAR</button></div>`)
+    + sisPn('lista', 'Tamanhos na live', '<span class="g-msg" id="tmMsg"></span>', TAM_ITENS.map(([id, nome]) => `<div class="tm-li"><span>${nome}</span><button type="button" data-tam="${id}" data-d="-5" aria-label="Diminuir ${nome}">−</button><b id="tm-${id}">100%</b><button type="button" data-tam="${id}" data-d="5" aria-label="Aumentar ${nome}">+</button></div>`).join('')
+      + '<div class="pnrow"><button type="button" data-tam="zerar">VOLTAR TUDO A 100%</button></div>');
+  tmMostrar();
   $('gAdmFlix').innerHTML = sisPn('flix', 'Filme da semana', '<span class="g-msg"></span>', `<div class="pnrow"><input id="gfFilme" placeholder="filme da semana"><input id="gfOnde" placeholder="onde (Prime Video…)"></div><div class="pnrow"><button class="pri gb" id="gfSet">DEFINIR FILME</button>${b('TIRAR FILME', '!filme off')}</div>`)
     + sisPn('lista', 'Adicionar pedido', '', `<div class="pnrow"><input id="gfUser" placeholder="@usuário"><input id="gfTit" placeholder="filme pedido"></div><div class="pnrow"><button class="pri gb" id="gfAdd">ADICIONAR PEDIDO</button><button class="perigo" data-cmd="!limparfilmes" data-conf="Zerar a fila de filmes, os feitos e os recusados?">LIMPAR FILMES</button></div>`);
   if (!$('gAdmRol').innerHTML) $('gAdmRol').innerHTML = sisPn('rol', 'Controle da roleta', '', `<div class="rolbtns"><button class="pri" data-rol="girar">▶ GIRAR PRÓXIMO</button><button data-rol="desafio">⏱ DESAFIO</button><button class="perigo" data-rol="limpar">LIMPAR FILA</button></div><div class="rol-msg" id="rolMsg"></div>`);
