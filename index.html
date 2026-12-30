@@ -958,7 +958,7 @@ function renderGeral() {
     : `<div class="jarrao"><img class="arte" src="ic-jarro.webp" alt=""><div class="g-sub">cassino sem dados</div></div>`;
   const cCass = sc('s4 c-cassino', 'coin', 'CASSINO', '',
     jarro + (ctop.length ? `<div class="tg-w"><span class="tg l">LÍDERES${cd.mesNome ? ' · ' + esc(cd.mesNome).toUpperCase() : ' DO MÊS'}</span></div>` + rank(ctop.slice(0, 5), p => `<div class="nm">${esc(p.nome)}<small>${plural(p.giros, 'giro', 'giros')} · ${plural(p.vitorias, 'vitória', 'vitórias')}</small></div><b class="val">+${fmtN(p.liquido)}</b>`) : vazio(ABAS.cassino.vazio))
-    + (hall.length ? `<div class="sub-l"><span class="tg o">HALL DOS JACKPOTS</span></div><ol>${hall.slice(0, 3).map(x => `<li><span class="n ouro">7</span><div class="nm">${esc(x.n)}<small>${haQuanto(x.em)}</small></div><b class="val">+${fmtN(x.v)}</b></li>`).join('')}</ol>` : '')
+    + (hall.length ? `<div class="sub-l"><span class="tg o">HALL DA SORTE GRANDE</span></div><ol>${hall.slice(0, 3).map(x => `<li><span class="n ouro">7</span><div class="nm">${esc(x.n)}<small>${haQuanto(x.em)}</small></div><b class="val">+${fmtN(x.v)}</b></li>`).join('')}</ol>` : '')
   );
 
   // ---- ROLETA ----
@@ -1308,7 +1308,7 @@ function sisListas(ativoK) {
     + sisCx('Desafios', des.length, des.map(x => sisLinha(x.cumprido ? '✔' : '⏱', esc(x.nome), (x.cumprido ? 'cumprido' : 'valendo') + (x.quem ? ' · ' + esc(x.quem) : ''))).join('') || sisVazio('Nenhum desafio.')));
   const R = sisResumo, cd = dados.cassino?.data || {}, ctop = R.ctop || [], hall = R.hall || [], capaTop = R.capaTop || [];
   sisPoe('gAdmCasInfo', sisCx('Líderes do mês', esc(cd.mesNome || ''), ctop.slice(0, 5).map((p, i) => sisLinha(i + 1, esc(p.nome), plural(p.giros, 'giro', 'giros') + ' · ' + plural(p.vitorias, 'vitória', 'vitórias'), `<b class="val">+${fmtN(p.liquido)}</b>`)).join('') || sisVazio('Ninguém no lucro ainda.'), 'cas')
-    + sisCx('Hall dos jackpots', hall.length, hall.slice(0, 5).map(x => sisLinha('7', esc(x.n), haQuanto(x.em), `<b class="val">+${fmtN(x.v)}</b>`)).join('') || sisVazio('Nenhum jackpot ainda.'), 'moeda'));
+    + sisCx('Hall da sorte grande', hall.length, hall.slice(0, 5).map(x => sisLinha('7', esc(x.n), haQuanto(x.em), `<b class="val">+${fmtN(x.v)}</b>`)).join('') || sisVazio('Ninguém tirou a sorte grande ainda.'), 'moeda'));
   sisPoe('gAdmCapaInfo', sisCx('Ranking do mês', capaTop.length + ' no ranking', capaTop.map((p, i) => sisLinha(i + 1, esc(p.n), plural(p.w, 'acerto', 'acertos'), `<b class="val">${fmtN(p.p)}</b>`)).join('') || sisVazio('Ninguém pontuou ainda.'), 'capa'));
   const jogo = noAr ? NOMES[ativoK] : livreAtual();
   const k = (rot, val, sub, cor) => `<div class="kpi" style="--k:${cor || '#d98e55'}"><small>${rot}</small><b>${val}</b><span>${sub}</span></div>`;
